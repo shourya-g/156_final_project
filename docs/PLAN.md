@@ -13,7 +13,7 @@ inference, IV inequalities, and sensitivity to violations of the exclusion restr
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
 | 0.1 | Folder structure, venv, requirements, git, docs | Claude (setup) | done | 2026-12-07 |
-| 0.2 | Create private GitHub repo, push, invite partner | | todo | |
+| 0.2 | Create private GitHub repo, push, invite partner | Claude (setup) | done | 2026-12-08 |
 | 0.3 | Partner onboarding (TEAM.md §1), `00_check_setup.py` all OK | | todo | |
 | 0.4 | Confirm deadline; choose slides tool | both | todo | |
 

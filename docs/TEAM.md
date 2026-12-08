@@ -6,10 +6,10 @@ roughly equally.
 
 ## 1. Onboarding (partner, first time; ~10 minutes)
 
-1. Accept the GitHub invite to the private repo.
+1. Accept the GitHub invite to the private repo https://github.com/shourya-g/156_final_project (check email or github.com/notifications).
 2. Clone and set up Python:
    ```bash
-   git clone <repo-url> 156_final_project
+   git clone https://github.com/shourya-g/156_final_project.git
    cd 156_final_project
    # with uv (recommended: `brew install uv` if missing)
    uv venv --python 3.12 .venv

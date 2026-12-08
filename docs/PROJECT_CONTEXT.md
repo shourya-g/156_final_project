@@ -233,6 +233,7 @@ Newest at the bottom. Format: date — decision — why — who.
   numbers — setup session.
 - 2026-12-07 — Data may be committed to the private repo (data are CC BY 4.0; code BSD-3).
   Keep the repo private because `docs/references/` holds copyrighted PDFs — setup session.
+- 2026-12-08 — Private repo created: https://github.com/shourya-g/156_final_project; partner (GitHub: philipc22) invited with write access — setup session.
 - PENDING — Which spec to replicate when .do and published tables differ (proposal:
   published spec as primary, .do spec as a documented cross-check).
 - PENDING — Who leads which part; deadline; slides tool.

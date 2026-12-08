@@ -19,7 +19,7 @@ Data: AEA replication package, openICPSR project 113268 (doi:10.3886/E113268V1),
 Requires Python 3.12 (3.11–3.13 should also work) and git.
 
 ```bash
-git clone <repo-url> 156_final_project
+git clone https://github.com/shourya-g/156_final_project.git
 cd 156_final_project
 
 # Option A: with uv (fast; installs Python 3.12 for you)
