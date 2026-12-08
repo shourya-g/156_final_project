@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
+# LaTeX build files (report is written on Overleaf; keep only .tex/.bib if exported)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# Stata leftovers if anyone runs the original .do
+*.smcl
+data/raw/**/*.xls
