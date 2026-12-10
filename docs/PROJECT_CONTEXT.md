@@ -234,6 +234,11 @@ Newest at the bottom. Format: date — decision — why — who.
 - 2026-12-07 — Data may be committed to the private repo (data are CC BY 4.0; code BSD-3).
   Keep the repo private because `docs/references/` holds copyrighted PDFs — setup session.
 - 2026-12-08 — Private repo created: https://github.com/shourya-g/156_final_project; partner (GitHub: philipc22) invited with write access — setup session.
-- PENDING — Which spec to replicate when .do and published tables differ (proposal:
-  published spec as primary, .do spec as a documented cross-check).
+- 2026-12-09 — Replicate the **published** specification; the .do-file spec is robustness
+  variant E. (Chosen by Claude as proposed; confirm.) Result: 481/489 numbers match exactly.
+- 2026-12-09 — All regressions via `utils.regress()` (linearmodels; pyfixest can't do two
+  endogenous regressors). Figure 4 drawn as binned means instead of the Fan regression.
+- 2026-12-09 — Steps 1–4 done on branch `replication-steps1-4`; summary in
+  docs/RESULTS_STEPS1-4.md. Key new findings: voucher lottery deviated from plan; vouchers
+  predict follow-up (differential attrition).
 - PENDING — Who leads which part; deadline; slides tool.

@@ -37,9 +37,12 @@ report/  slides/      exported LaTeX / slide files (report is written on Overlea
 - Raw data is never modified. Published tables are the target numbers; the .do file is the
   guide for variable names/samples (it does **not** match some published tables — see
   PROJECT_CONTEXT §6a).
-- Scripts run top-to-bottom from a clean session: `.venv/bin/python code/NN_name.py`.
+- Scripts run top-to-bottom from a clean session: `.venv/bin/python code/NN_name.py`;
+  `./run_all.sh` runs everything in order (01 must run before the others).
   Each starts with a header docstring: what it does, why, inputs, outputs, textbook refs.
-- Match Stata: OLS/IV with village-clustered SEs (`pyfixest`, `vcov={"CRV1": "villnum"}`).
+- Match Stata: use `utils.regress()` for every OLS/2SLS (linearmodels IV2SLS, clustered by
+  village, `debiased=True` = Stata's small-sample correction). pyfixest can't do two
+  endogenous variables (Table 7), so it is only a cross-check.
 - Record paper vs. our number for every replicated estimate in `output/tables/replication_check.csv`.
   **Never tweak code to force a match**; document differences instead.
 - When using a course method, cite chapter + PDF page of `docs/references/ding_causal_inference.pdf`

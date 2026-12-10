@@ -125,7 +125,21 @@ Key published numbers to hit (target column → value):
 | Our own: drop simaverage; drop covariates | — | **yes** (should barely change under randomization) |
 | Our own: exactly-identified IV (Z = any) | — | **yes** — key re-analysis link |
 
-## 6. Open questions (to resolve as we go)
+## 6. Open questions (status after Steps 1–4; full results in [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md))
+
+Resolved:
+- Q1: decision — published spec is primary, .do spec is robustness variant E (`05_robustness.py`).
+- Q2: the F-stats are the village-clustered joint F-tests of all 20 excluded instruments (reproduced exactly: 74.98, 193.29).
+- Q3: confirmed — amount² and distance/distance² are instruments; Tables 6–7 match exactly.
+- Q4: yes — linearmodels `clustered, debiased=True` = pyfixest CRV1 = Stata; every SE matches.
+- Q5: Table 1B n = 3,141 = everyone offered a test with non-missing covariates (raw data).
+- Q6: Z predicts `hadsex12` missingness only borderline (joint p = 0.060).
+- Q7: big deviation: planned vs actual zero vouchers 21%→17% (Mchinji), 21%→12% (Balaka), 50%→36% (Rumphi).
+- New: `likenow` (Table 1B col 2) is not in the public data; approximated from `a8`.
+- New: `simaverage` is constant within results zone in the IV sample → absorbed by zone FE.
+- New: two Table 3 coefficients differ only in sign (probable manuscript typos).
+
+Original questions:
 
 1. **Which spec to replicate where .do ≠ paper?** Proposal: published spec as primary (it's
    what the report compares to); .do spec as a cross-check, both in `replication_check`.

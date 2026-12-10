@@ -1,0 +1,122 @@
+table,column,item,kind,paper,ours,diff,status,script,note
+4,(1),any,coef,0.431,0.4315,0.0005,match,03,
+4,(1),any,se,0.023,0.0229,-0.0001,match,03,
+4,(1),hiv2004,coef,-0.055,-0.0546,0.0004,match,03,
+4,(1),hiv2004,se,0.031,0.0313,0.0003,match,03,
+4,(1),male,coef,-0.01,-0.0098,0.0002,match,03,
+4,(1),male,se,0.019,0.0185,-0.0005,match,03,
+4,(1),rumphi,coef,-0.137,-0.1371,-0.0001,match,03,
+4,(1),rumphi,se,0.029,0.0292,0.0002,match,03,
+4,(1),balaka,coef,-0.118,-0.1179,0.0001,match,03,
+4,(1),balaka,se,0.023,0.0233,0.0003,match,03,
+4,(1),const,coef,0.346,0.346,-0.0,match,03,
+4,(1),const,se,0.059,0.0592,0.0002,match,03,
+4,(1),R2,r2,0.18,0.1814,0.0014,match,03,
+4,(2),any,coef,0.309,0.309,-0.0,match,03,
+4,(2),any,se,0.026,0.026,0.0,match,03,
+4,(2),amount,coef,0.091,0.0915,0.0005,match,03,
+4,(2),amount,se,0.012,0.0116,-0.0004,match,03,
+4,(2),hiv2004,coef,-0.052,-0.052,-0.0,match,03,
+4,(2),hiv2004,se,0.032,0.0321,0.0001,match,03,
+4,(2),rumphi,coef,-0.155,-0.1547,0.0003,match,03,
+4,(2),rumphi,se,0.029,0.0289,-0.0001,match,03,
+4,(2),balaka,coef,-0.123,-0.1229,0.0001,match,03,
+4,(2),balaka,se,0.024,0.0238,-0.0002,match,03,
+4,(2),const,coef,0.365,0.3655,0.0005,match,03,
+4,(2),const,se,0.058,0.0582,0.0002,match,03,
+4,(2),R2,r2,0.2,0.2016,0.0016,match,03,
+4,(3),any,coef,0.218,0.218,0.0,match,03,
+4,(3),any,se,0.029,0.0295,0.0005,match,03,
+4,(3),amount,coef,0.274,0.2741,0.0001,match,03,
+4,(3),amount,se,0.036,0.0357,-0.0003,match,03,
+4,(3),amount2,coef,-0.063,-0.0629,0.0001,match,03,
+4,(3),amount2,se,0.011,0.0111,0.0001,match,03,
+4,(3),hiv2004,coef,-0.05,-0.0502,-0.0002,match,03,
+4,(3),hiv2004,se,0.032,0.0317,-0.0003,match,03,
+4,(3),rumphi,coef,-0.161,-0.1606,0.0004,match,03,
+4,(3),rumphi,se,0.029,0.029,0.0,match,03,
+4,(3),balaka,coef,-0.122,-0.1215,0.0005,match,03,
+4,(3),balaka,se,0.024,0.0243,0.0003,match,03,
+4,(3),const,coef,0.37,0.3705,0.0005,match,03,
+4,(3),const,se,0.058,0.0579,-0.0001,match,03,
+4,(3),R2,r2,0.21,0.2075,-0.0025,match,03,
+4,(4),any,coef,0.22,0.2204,0.0004,match,03,
+4,(4),any,se,0.029,0.0294,0.0004,match,03,
+4,(4),amount,coef,0.274,0.2739,-0.0001,match,03,
+4,(4),amount,se,0.035,0.0354,0.0004,match,03,
+4,(4),amount2,coef,-0.063,-0.063,-0.0,match,03,
+4,(4),amount2,se,0.011,0.011,-0.0,match,03,
+4,(4),dist,coef,-0.076,-0.0756,0.0004,match,03,
+4,(4),dist,se,0.027,0.0273,0.0003,match,03,
+4,(4),dist2,coef,0.01,0.0102,0.0002,match,03,
+4,(4),dist2,se,0.005,0.005,-0.0,match,03,
+4,(4),simaverage,coef,0.005,0.005,0.0,match,03,
+4,(4),simaverage,se,0.014,0.0138,-0.0002,match,03,
+4,(4),hiv2004,coef,-0.058,-0.0576,0.0004,match,03,
+4,(4),hiv2004,se,0.031,0.0309,-0.0001,match,03,
+4,(4),rumphi,coef,-0.151,-0.1511,-0.0001,match,03,
+4,(4),rumphi,se,0.028,0.0284,0.0004,match,03,
+4,(4),balaka,coef,-0.114,-0.1137,0.0003,match,03,
+4,(4),balaka,se,0.026,0.0261,0.0001,match,03,
+4,(4),const,coef,0.442,0.4418,-0.0002,match,03,
+4,(4),const,se,0.067,0.0672,0.0002,match,03,
+4,(4),R2,r2,0.21,0.2126,0.0026,match,03,
+4,(5),any,coef,0.219,0.2194,0.0004,match,03,
+4,(5),any,se,0.029,0.0295,0.0005,match,03,
+4,(5),amount,coef,0.273,0.273,-0.0,match,03,
+4,(5),amount,se,0.036,0.0357,-0.0003,match,03,
+4,(5),amount2,coef,-0.063,-0.0625,0.0005,match,03,
+4,(5),amount2,se,0.011,0.0111,0.0001,match,03,
+4,(5),over,coef,-0.037,-0.0366,0.0004,match,03,
+4,(5),over,se,0.023,0.0228,-0.0002,match,03,
+4,(5),simaverage,coef,-0.007,-0.007,-0.0,match,03,
+4,(5),simaverage,se,0.012,0.012,-0.0,match,03,
+4,(5),hiv2004,coef,-0.055,-0.0554,-0.0004,match,03,
+4,(5),hiv2004,se,0.031,0.0312,0.0002,match,03,
+4,(5),rumphi,coef,-0.156,-0.1561,-0.0001,match,03,
+4,(5),rumphi,se,0.029,0.0289,-0.0001,match,03,
+4,(5),balaka,coef,-0.109,-0.109,-0.0,match,03,
+4,(5),balaka,se,0.027,0.027,0.0,match,03,
+4,(5),const,coef,0.395,0.3955,0.0005,match,03,
+4,(5),const,se,0.06,0.0605,0.0005,match,03,
+4,(5),R2,r2,0.21,0.2096,-0.0004,match,03,
+4,(6),any,coef,0.438,0.4377,-0.0003,match,03,probit ME at mean
+4,(6),any,se,0.022,0.0225,0.0005,match,03,probit ME at mean
+4,(6),hiv2004,coef,-0.062,-0.0622,-0.0002,match,03,probit ME at mean
+4,(6),hiv2004,se,0.036,0.0365,0.0005,match,03,probit ME at mean
+4,(7),any,coef,0.279,0.2786,-0.0004,match,03,probit ME at mean
+4,(7),any,se,0.03,0.0299,-0.0001,match,03,probit ME at mean
+4,(7),amount,coef,0.115,0.1146,-0.0004,match,03,probit ME at mean
+4,(7),amount,se,0.016,0.0155,-0.0005,match,03,probit ME at mean
+4,(7),hiv2004,coef,-0.063,-0.0631,-0.0001,match,03,probit ME at mean
+4,(7),hiv2004,se,0.038,0.0377,-0.0003,match,03,probit ME at mean
+4,(8),any,coef,0.175,0.1751,0.0001,match,03,probit ME at mean
+4,(8),any,se,0.033,0.0327,-0.0003,match,03,probit ME at mean
+4,(8),amount,coef,0.311,0.3113,0.0003,match,03,probit ME at mean
+4,(8),amount,se,0.042,0.0424,0.0004,match,03,probit ME at mean
+4,(8),amount2,coef,-0.07,-0.0698,0.0002,match,03,probit ME at mean
+4,(8),amount2,se,0.014,0.0142,0.0002,match,03,probit ME at mean
+4,(8),hiv2004,coef,-0.06,-0.0599,0.0001,match,03,probit ME at mean
+4,(8),hiv2004,se,0.037,0.0375,0.0005,match,03,probit ME at mean
+4,(9),any,coef,0.181,0.1807,-0.0003,match,03,probit ME at mean
+4,(9),any,se,0.033,0.0329,-0.0001,match,03,probit ME at mean
+4,(9),amount,coef,0.309,0.3089,-0.0001,match,03,probit ME at mean
+4,(9),amount,se,0.042,0.0425,0.0005,match,03,probit ME at mean
+4,(9),amount2,coef,-0.069,-0.0689,0.0001,match,03,probit ME at mean
+4,(9),amount2,se,0.014,0.0143,0.0003,match,03,probit ME at mean
+4,(9),dist,coef,-0.094,-0.0936,0.0004,match,03,probit ME at mean
+4,(9),dist,se,0.034,0.0339,-0.0001,match,03,probit ME at mean
+4,(9),dist2,coef,0.013,0.013,-0.0,match,03,probit ME at mean
+4,(9),dist2,se,0.006,0.006,0.0,match,03,probit ME at mean
+4,(9),hiv2004,coef,-0.069,-0.0691,-0.0001,match,03,probit ME at mean
+4,(9),hiv2004,se,0.037,0.0368,-0.0002,match,03,probit ME at mean
+4,(10),any,coef,0.178,0.1777,-0.0003,match,03,probit ME at mean
+4,(10),any,se,0.033,0.0329,-0.0001,match,03,probit ME at mean
+4,(10),amount,coef,0.309,0.3089,-0.0001,match,03,probit ME at mean
+4,(10),amount,se,0.043,0.0428,-0.0002,match,03,probit ME at mean
+4,(10),amount2,coef,-0.069,-0.0688,0.0002,match,03,probit ME at mean
+4,(10),amount2,se,0.014,0.0143,0.0003,match,03,probit ME at mean
+4,(10),over,coef,-0.044,-0.0435,0.0005,match,03,probit ME at mean
+4,(10),over,se,0.026,0.0264,0.0004,match,03,probit ME at mean
+4,(10),hiv2004,coef,-0.066,-0.0663,-0.0003,match,03,probit ME at mean
+4,(10),hiv2004,se,0.037,0.0371,0.0001,match,03,probit ME at mean

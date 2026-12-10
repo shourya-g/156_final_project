@@ -9,6 +9,8 @@ as a stratified randomized experiment; (2) the effect of learning HIV-positive s
 condom purchases, analyzed with a just-identified Wald/LATE estimator, weak-IV-robust
 inference, IV inequalities, and sensitivity to violations of the exclusion restriction.
 
+Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = done by Claude, waiting for both of us to read, understand and approve (PR `replication-steps1-4`).
+
 ## M0. Setup
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
@@ -20,31 +22,31 @@ inference, IV inequalities, and sensitivity to violations of the exclusion restr
 ## M1. Data provenance + cleaning
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 1.1 | Data provenance paragraph (MDICP, AEA package, license, .do ≠ paper) | | todo | NOTES §4 |
-| 1.2 | `01_clean.py`: main / follow-up / IV samples; $ amount, amount², distance², interactions | | todo | |
-| 1.3 | Check missingness of key vars vs Z (hadsex12, covariates) | | todo | |
+| 1.1 | Data provenance paragraph (MDICP, AEA package, license, .do ≠ paper) | | todo | NOTES §4; write in report |
+| 1.2 | `01_clean.py`: main / follow-up / IV samples; $ amount, amount², distance², interactions | Claude | review | all sample sizes match |
+| 1.3 | Check missingness of key vars vs Z (hadsex12, covariates) | Claude | review | `06`, p = 0.06 |
 
 ## M2. Replication (rubric: 6 pts)
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 2.1 | Table 2 summary stats (both samples) | | todo | |
-| 2.2 | Table 3 balance (+ joint F-test) | | todo | |
-| 2.3 | Table 1C attrition at follow-up vs Z | | todo | |
-| 2.4 | Table 4 OLS cols 1–5 (+ probit cols optional) | | todo | |
-| 2.5 | Figure 3 (attendance by any / amount) | | todo | |
-| 2.6 | Table 6 first stage + F-stats | | todo | open Q2 in NOTES |
-| 2.7 | Table 7 OLS + IV (cols 1–4, 5–8 optional) | | todo | |
-| 2.8 | Figure 5 (condom purchase by got × HIV) | | todo | |
-| 2.9 | `replication_check.csv` (paper vs ours, every number) | | todo | |
-| 2.10 | Identification + assumptions in English and math | | todo | Ding Ch 21 |
+| 2.1 | Table 2 summary stats (both samples) | Claude | review | `02` |
+| 2.2 | Table 3 balance (+ joint F-test) | Claude | review | `06` |
+| 2.3 | Table 1C attrition at follow-up vs Z | Claude | review | `06`; Z predicts attrition! |
+| 2.4 | Table 4 OLS cols 1–5 (+ probit cols optional) | Claude | review | `03`, 121/121 match |
+| 2.5 | Figure 3 (attendance by any / amount) | Claude | review | + Fig 4 (binned) |
+| 2.6 | Table 6 first stage + F-stats | Claude | review | `04`, exact |
+| 2.7 | Table 7 OLS + IV (cols 1–4, 5–8 optional) | Claude | review | `04`, all 8 cols exact |
+| 2.8 | Figure 5 (condom purchase by got × HIV) | Claude | review | `04` |
+| 2.9 | `replication_check.csv` (paper vs ours, every number) | Claude | review | 481/489 exact |
+| 2.10 | Identification + assumptions in English and math | both | todo | Ding Ch 21; write ourselves (video) |
 
 ## M3. Robustness (rubric: in Replication)
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 3.1 | .do spec vs published spec (Tables 4, 6, 7) | | todo | |
-| 3.2 | Zone (VCT center) fixed effects | | todo | paper fn. 10 |
-| 3.3 | Cluster by zone (16 clusters) vs village | | todo | |
-| 3.4 | Drop covariates / simaverage | | todo | |
+| 3.1 | .do spec vs published spec (Tables 4, 6, 7) | Claude | review | `05` |
+| 3.2 | Zone (VCT center) fixed effects | Claude | review | `05` |
+| 3.3 | Cluster by zone (16 clusters) vs village | Claude | review | `05` |
+| 3.4 | Drop covariates / simaverage | Claude | review | `05` + leave-one-district-out |
 
 ## M4. Re-analysis (rubric: 5 pts)
 | # | Task | Owner | Status | Notes |
@@ -63,9 +65,9 @@ inference, IV inequalities, and sensitivity to violations of the exclusion restr
 ## M5. Assumption checks / sensitivity
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 5.1 | Randomization: balance, voucher distribution vs theoretical (nurse deviation) | | todo | Figure 2 data |
+| 5.1 | Randomization: balance, voucher distribution vs theoretical (nurse deviation) | Claude | review | `06`, Fig 2 |
 | 5.2 | Exclusion: sensitivity of LATE to a direct effect δ of the incentive | | todo | |
-| 5.3 | Attrition: does Z predict follow-up? simple bounds | | todo | Ch 26 (optional) |
+| 5.3 | Attrition: does Z predict follow-up? simple bounds | Claude / ___ | doing | Z predicts follow-up (p=0.005); bounds = re-analysis |
 | 5.4 | SUTVA discussion (couples, village spillovers) | | todo | Ch 2 p.41–46 |
 
 ## M6. Figures and tables (final versions)

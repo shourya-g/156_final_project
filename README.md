@@ -43,7 +43,7 @@ Scripts in `code/` are numbered and run top-to-bottom from a clean session:
 
 ```bash
 .venv/bin/python code/00_check_setup.py   # sanity check of data + environment
-# later: 01_clean.py, 02_replicate_*.py, 03_reanalysis_*.py, ...
+./run_all.sh                              # everything, in order (01_clean first)
 ```
 
 Outputs go to `output/tables/` and `output/figures/`.

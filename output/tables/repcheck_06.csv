@@ -1,0 +1,109 @@
+table,column,item,kind,paper,ours,diff,status,script,note
+3,Male,any,coef,-0.051,-0.0508,0.0002,match,06,
+3,Male,any,se,0.039,0.0387,-0.0003,match,06,
+3,Male,amount,coef,0.06,0.0595,-0.0005,match,06,
+3,Male,amount,se,0.055,0.0549,-0.0001,match,06,
+3,Male,amount2,coef,-0.015,-0.0148,0.0002,match,06,
+3,Male,amount2,se,0.018,0.0179,-0.0001,match,06,
+3,Male,dist,coef,-0.025,-0.0252,-0.0002,match,06,
+3,Male,dist,se,0.022,0.022,-0.0,match,06,
+3,Male,dist2,coef,0.006,0.0064,0.0004,match,06,
+3,Male,dist2,se,0.004,0.004,-0.0,match,06,
+3,Male,const,coef,0.487,0.4874,0.0004,match,06,
+3,Male,const,se,0.03,0.0298,-0.0002,match,06,
+3,Male,N,n,2812.0,2812.0,0.0,match,06,
+3,Age,any,coef,2.034,2.0338,-0.0002,match,06,
+3,Age,any,se,0.993,0.9931,0.0001,match,06,
+3,Age,amount,coef,-0.185,-0.1854,-0.0004,match,06,
+3,Age,amount,se,1.331,1.3311,0.0001,match,06,
+3,Age,amount2,coef,-0.103,-0.1033,-0.0003,match,06,
+3,Age,amount2,se,0.435,0.4347,-0.0003,match,06,
+3,Age,dist,coef,-0.211,-0.2107,0.0003,match,06,
+3,Age,dist,se,1.133,1.1325,-0.0005,match,06,
+3,Age,dist2,coef,0.096,0.0961,0.0001,match,06,
+3,Age,dist2,se,0.24,0.24,-0.0,match,06,
+3,Age,const,coef,30.585,30.5847,-0.0003,match,06,
+3,Age,const,se,1.217,1.2166,-0.0004,match,06,
+3,Age,N,n,2812.0,2812.0,0.0,match,06,
+3,HIV positive,any,coef,0.001,0.0015,0.0005,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,any,se,0.02,0.0199,-0.0001,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,amount,coef,-0.018,-0.018,-0.0,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,amount,se,0.024,0.0242,0.0002,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,amount2,coef,0.005,0.0052,0.0002,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,amount2,se,0.008,0.0081,0.0001,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,dist,coef,0.026,-0.0259,-0.0519,differs,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,dist,se,0.016,0.0163,0.0003,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,dist2,coef,0.004,0.0036,-0.0004,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,dist2,se,0.003,0.0031,0.0001,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,const,coef,0.101,0.1011,0.0001,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,const,se,0.023,0.0232,0.0002,match,06,"dist: same size, opposite sign (likely sign typo in paper)"
+3,HIV positive,N,n,2812.0,2812.0,0.0,match,06,
+3,Years of education,any,coef,-0.25,-0.2497,0.0003,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,any,se,0.284,0.2844,0.0004,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,amount,coef,0.022,-0.0218,-0.0438,differs,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,amount,se,0.356,0.356,-0.0,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,amount2,coef,0.038,0.0377,-0.0003,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,amount2,se,0.116,0.1156,-0.0004,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,dist,coef,-0.089,-0.0888,0.0002,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,dist,se,0.33,0.3298,-0.0002,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,dist2,coef,-0.015,-0.0149,0.0001,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,dist2,se,0.064,0.0643,0.0003,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,const,coef,3.311,3.311,0.0,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,const,se,0.366,0.3657,-0.0003,match,06,"amount: same size, opposite sign (likely sign typo in paper)"
+3,Years of education,N,n,2530.0,2530.0,0.0,match,06,
+3,Owns land,any,coef,0.018,0.0181,0.0001,match,06,
+3,Owns land,any,se,0.033,0.0329,-0.0001,match,06,
+3,Owns land,amount,coef,0.005,0.0046,-0.0004,match,06,
+3,Owns land,amount,se,0.043,0.0429,-0.0001,match,06,
+3,Owns land,amount2,coef,0.002,0.0015,-0.0005,match,06,
+3,Owns land,amount2,se,0.014,0.0143,0.0003,match,06,
+3,Owns land,dist,coef,-0.045,-0.0452,-0.0002,match,06,
+3,Owns land,dist,se,0.033,0.0332,0.0002,match,06,
+3,Owns land,dist2,coef,0.011,0.0106,-0.0004,match,06,
+3,Owns land,dist2,se,0.007,0.0069,-0.0001,match,06,
+3,Owns land,const,coef,0.768,0.7683,0.0003,match,06,
+3,Owns land,const,se,0.036,0.0357,-0.0003,match,06,
+3,Owns land,N,n,2594.0,2594.0,0.0,match,06,
+3,Had sex in 2004,any,coef,-0.027,-0.0268,0.0002,match,06,
+3,Had sex in 2004,any,se,0.033,0.0329,-0.0001,match,06,
+3,Had sex in 2004,amount,coef,-0.029,-0.0295,-0.0005,match,06,
+3,Had sex in 2004,amount,se,0.048,0.0475,-0.0005,match,06,
+3,Had sex in 2004,amount2,coef,0.008,0.0076,-0.0004,match,06,
+3,Had sex in 2004,amount2,se,0.015,0.0151,0.0001,match,06,
+3,Had sex in 2004,dist,coef,0.012,0.0123,0.0003,match,06,
+3,Had sex in 2004,dist,se,0.028,0.0277,-0.0003,match,06,
+3,Had sex in 2004,dist2,coef,-0.001,-0.0015,-0.0005,match,06,
+3,Had sex in 2004,dist2,se,0.005,0.0051,0.0001,match,06,
+3,Had sex in 2004,const,coef,0.791,0.791,-0.0,match,06,
+3,Had sex in 2004,const,se,0.037,0.0365,-0.0005,match,06,
+3,Had sex in 2004,N,n,2343.0,2343.0,0.0,match,06,
+3,Used condom in 2004,any,coef,0.006,0.0065,0.0005,match,06,
+3,Used condom in 2004,any,se,0.029,0.0287,-0.0003,match,06,
+3,Used condom in 2004,amount,coef,-0.061,-0.0605,0.0005,match,06,
+3,Used condom in 2004,amount,se,0.045,0.0452,0.0002,match,06,
+3,Used condom in 2004,amount2,coef,0.022,0.0223,0.0003,match,06,
+3,Used condom in 2004,amount2,se,0.016,0.0158,-0.0002,match,06,
+3,Used condom in 2004,dist,coef,0.041,0.041,-0.0,match,06,
+3,Used condom in 2004,dist,se,0.028,0.028,0.0,match,06,
+3,Used condom in 2004,dist2,coef,-0.006,-0.0062,-0.0002,match,06,
+3,Used condom in 2004,dist2,se,0.005,0.0053,0.0003,match,06,
+3,Used condom in 2004,const,coef,0.167,0.1668,-0.0002,match,06,
+3,Used condom in 2004,const,se,0.036,0.0359,-0.0001,match,06,
+3,Used condom in 2004,N,n,2374.0,2374.0,0.0,match,06,
+1C,,got,coef,0.24,0.24,-0.0,match,06,
+1C,,got,se,0.022,0.0218,-0.0002,match,06,
+1C,,any,coef,0.068,0.0684,0.0004,match,06,
+1C,,any,se,0.044,0.0442,0.0002,match,06,
+1C,,amount,coef,-0.098,-0.0981,-0.0001,match,06,
+1C,,amount,se,0.056,0.0562,0.0002,match,06,
+1C,,amount2,coef,0.025,0.0246,-0.0004,match,06,
+1C,,amount2,se,0.017,0.0166,-0.0004,match,06,
+1C,,dist,coef,0.013,0.0126,-0.0004,match,06,
+1C,,dist,se,0.047,0.0467,-0.0003,match,06,
+1C,,dist2,coef,-0.007,-0.0068,0.0002,match,06,
+1C,,dist2,se,0.008,0.0076,-0.0004,match,06,
+1C,,hiv2004,coef,-0.171,-0.1707,0.0003,match,06,
+1C,,hiv2004,se,0.044,0.0442,0.0002,match,06,
+1C,,N,n,2021.0,2021.0,0.0,match,06,
+1C,,R2,r2,0.09,0.0944,0.0044,match,06,
+Fig2/fn5,,actual - planned mean ($),stat,0.22,0.2184,-0.0016,match,06,

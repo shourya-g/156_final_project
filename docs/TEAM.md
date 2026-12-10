@@ -60,19 +60,20 @@ One owner per script; the other person changes it only via a PR reviewed by the 
 | File | Purpose | Owner |
 |---|---|---|
 | `code/00_check_setup.py` | environment check | shared (done) |
-| `code/utils.py` | shared helpers (paths, regression wrapper, replication-check writer) | ___ |
+| `code/utils.py` | shared helpers (paths, `regress`, `joint_F`, figure style, RepCheck) | ___ |
 | `code/01_clean.py` | build samples + analysis variables → `data/clean/` | ___ |
-| `code/02_summary_balance.py` | Tables 2, 3, 1C | ___ |
-| `code/03_replicate_table4.py` | Table 4 (+ Figure 3) | ___ |
+| `code/02_summary_stats.py` | Tables 1A, 1B, 2 | ___ |
+| `code/03_replicate_table4.py` | Table 4 (+ Figures 3, 4) | ___ |
 | `code/04_replicate_iv.py` | Tables 6, 7 (+ Figure 5) | ___ |
-| `code/05_robustness.py` | zone FE, zone clustering, .do vs paper spec | ___ |
-| `code/06_reanalysis_experiment.py` | Neyman, FRT, stratified, Lin (Z → D) | ___ |
-| `code/07_reanalysis_iv.py` | Wald/LATE, compliers, FAR, IV inequalities, incentive vs distance | ___ |
-| `code/08_sensitivity.py` | exclusion-restriction sensitivity, attrition | ___ |
+| `code/05_robustness.py` | zone FE, zone clustering, no covariates, .do spec, drop a district | ___ |
+| `code/06_assumption_checks.py` | Table 3 balance, Table 1C attrition, voucher lottery (Fig 2), missingness | ___ |
+| `code/07_reanalysis_experiment.py` | Neyman, FRT, stratified, Lin (Z → D) | ___ |
+| `code/08_reanalysis_iv.py` | Wald/LATE, compliers, FAR, IV inequalities, incentive vs distance | ___ |
+| `code/09_sensitivity.py` | exclusion-restriction sensitivity, attrition bounds | ___ |
 | `code/99_collect_replication_check.py` | merges per-script checks into one table | shared |
 
 To avoid merge conflicts in shared outputs, **each script writes its own files**
-(e.g. `output/tables/repcheck_03.csv`), and `99_collect_…` combines them into
+(e.g. `output/tables/repcheck_03.csv`; `./run_all.sh` runs everything in order), and `99_collect_…` combines them into
 `output/tables/replication_check.csv`.
 
 Docs: `PLAN.md` — both edit, but only your own rows. `PROJECT_CONTEXT.md`, `CLAUDE.md`,

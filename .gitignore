@@ -27,3 +27,6 @@ __pycache__/
 # Stata leftovers if anyone runs the original .do
 *.smcl
 data/raw/**/*.xls
+
+# Generated analysis data (rebuilt by code/01_clean.py)
+data/clean/*.csv
