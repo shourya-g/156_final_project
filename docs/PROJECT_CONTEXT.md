@@ -238,7 +238,7 @@ Newest at the bottom. Format: date — decision — why — who.
   variant E. (Chosen by Claude as proposed; confirm.) Result: 481/489 numbers match exactly.
 - 2026-12-09 — All regressions via `utils.regress()` (linearmodels; pyfixest can't do two
   endogenous regressors). Figure 4 drawn as binned means instead of the Fan regression.
-- 2026-12-09 — Steps 1–4 done on branch `replication-steps1-4`; summary in
+- 2026-12-09 — Steps 1–4 done and pushed straight to main (no PR, by choice); summary in
   docs/RESULTS_STEPS1-4.md. Key new findings: voucher lottery deviated from plan; vouchers
   predict follow-up (differential attrition).
 - PENDING — Who leads which part; deadline; slides tool.

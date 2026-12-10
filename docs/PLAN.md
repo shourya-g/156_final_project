@@ -9,7 +9,7 @@ as a stratified randomized experiment; (2) the effect of learning HIV-positive s
 condom purchases, analyzed with a just-identified Wald/LATE estimator, weak-IV-robust
 inference, IV inequalities, and sensitivity to violations of the exclusion restriction.
 
-Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = done by Claude, waiting for both of us to read, understand and approve (PR `replication-steps1-4`).
+Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = done by Claude, merged to main 2026-12-09 without a PR; still to be read and understood by both of us.
 
 ## M0. Setup
 | # | Task | Owner | Status | Notes |
