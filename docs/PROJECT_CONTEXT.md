@@ -96,7 +96,7 @@ fully on AI (5).
 - **Tools:** Claude Code is the main builder; Codex reviews code and numbers via `AGENTS.md`;
   only one agent edits a given file at a time; git branches for parallel work and reviews.
 - **Report:** LaTeX on Overleaf (shared). **Slides:** to be decided.
-- **Deadline:** not yet confirmed — ask when it matters for planning.
+- **Deadline: Sunday 2026-12-13** (report + video). Day-by-day schedule in PLAN.md.
 
 ## 6. The paper (facts)
 
@@ -241,4 +241,5 @@ Newest at the bottom. Format: date — decision — why — who.
 - 2026-12-09 — Steps 1–4 done and pushed straight to main (no PR, by choice); summary in
   docs/RESULTS_STEPS1-4.md. Key new findings: voucher lottery deviated from plan; vouchers
   predict follow-up (differential attrition).
-- PENDING — Who leads which part; deadline; slides tool.
+- 2026-12-09 — Deadline confirmed: Sunday 2026-12-13. Scope trimmed to must-haves (PLAN.md).
+- PENDING — Who leads which part; slides tool.
