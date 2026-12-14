@@ -7,13 +7,21 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
 
-# Claude Code local settings (personal, not shared)
-.claude/settings.local.json
+# Local working files (not part of the public project)
+.claude/
+CLAUDE.md
+AGENTS.md
+docs/PLAN.md
+docs/TEAM.md
+docs/PROJECT_CONTEXT.md
+docs/NOTES.md
+docs/references/
+slides/POWERPOINT_PROMPT.md
+slides/build_slides.py
+slides/slides_wireframe*.pdf
 
-# LaTeX build files (report is written on Overleaf; keep only .tex/.bib if exported)
+# LaTeX build files
 *.aux
 *.log
 *.out
@@ -30,7 +38,3 @@ data/raw/**/*.xls
 
 # Generated analysis data (rebuilt by code/01_clean.py)
 data/clean/*.csv
-
-# Copyrighted PDFs: keep local only (download links in README)
-docs/references/ding_causal_inference.pdf
-docs/references/thornton_2008_aer.pdf

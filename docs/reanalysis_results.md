@@ -1,6 +1,6 @@
-# Results: Steps 5-6 (re-analysis with course methods, sensitivity)
+# Re-analysis results: design-based methods and sensitivity analysis
 
-This is written for both of us, as the basis for the report's Re-analysis section and the video. Everything here is produced by `code/07_reanalysis_experiment.py`, `code/08_reanalysis_iv.py` and `code/09_sensitivity.py`, with shared helpers in `code/design.py`. Run `01_clean.py` first. Seed 156. 10,000 FRT draws (5,000 for the FAR-FRT curves).
+Detailed notes behind the report's Re-analysis section. Section numbers (4.1, 5.2, ...) match the comments in the scripts. Everything here is produced by `code/07_reanalysis_experiment.py`, `code/08_reanalysis_iv.py` and `code/09_sensitivity.py`, with shared helpers in `code/design.py`. Run `01_clean.py` first. Seed 156. 10,000 FRT draws (5,000 for the FAR-FRT curves).
 
 Numbers in **bold** are ours. "Paper" means the published table.
 

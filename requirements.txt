@@ -1,6 +1,6 @@
 # Python 3.12 recommended (3.11–3.13 should work). Install with:
 #   pip install -r requirements.txt
-# Versions are pinned so both laptops get identical numbers.
+# Versions are pinned so results reproduce exactly.
 
 # Core data + stats
 numpy==2.5.5
@@ -12,6 +12,3 @@ pyfixest==0.70.1
 linearmodels==7.1
 # Plots
 matplotlib==3.11.2
-# Reading PDFs (paper/textbook text search) + Jupyter kernel for VS Code
-pypdf==7.3.0
-ipykernel==7.4.0

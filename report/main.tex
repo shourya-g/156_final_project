@@ -45,7 +45,7 @@
 \end{abstract}
 
 \section*{Note on labels}
-Throughout, \REP{} marks a number we computed that matches the published table, \PAP{Table $k$} marks a number quoted from the paper, and \OURS{} marks a new number from our re-analysis. Every number in this report is produced by our Python code; the key pieces are in Appendix~\ref{app:code}.
+Throughout, \REP{} marks a number we computed that matches the published table, \PAP{Table $k$} marks a number quoted from the paper, and \OURS{} marks a new number from our re-analysis. Every number in this report is produced by our Python code, available at \url{https://github.com/shourya-g/156_final_project}; the key pieces are in Appendix~\ref{app:code}.
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
@@ -546,6 +546,8 @@ We replicated \citet{thornton2008} essentially exactly from the public data. The
 %======================================================================
 \emph{All results come from one set of Python scripts, run in order by one command.}
 
+\paragraph{Repository.} \url{https://github.com/shourya-g/156_final_project} contains the full code, all output tables and figures, and this report.
+
 \paragraph{Software.} Python 3, with pinned versions in \texttt{requirements.txt}: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0, linearmodels 7.1, pyfixest 0.70.1 and matplotlib 3.11.2 \citep{harris2020,mckinney2010,virtanen2020,seabold2010,linearmodels,pyfixest,hunter2007}. All random procedures use seed 156.
 
 \paragraph{How to run.} Place the openICPSR package (folder \texttt{113268-V1}) in \texttt{data/raw/}, then:
@@ -578,7 +580,7 @@ Script & Purpose \\
 \end{tabular}
 \end{center}
 
-\paragraph{Key code.} Each script starts with a header that says what it does, why, its inputs and outputs, and the textbook sections it uses. Below are the six pieces that produce the main numbers, lightly trimmed (docstrings and printing removed).
+\paragraph{Key code.} The full code of every script is in the repository. Each script starts with a header that says what it does, why, its inputs and outputs, and the textbook sections it uses. Below are the six pieces that produce the main numbers, lightly trimmed (docstrings and printing removed).
 
 \subsection*{1. Clustered OLS/2SLS matching Stata (\texttt{utils.py})}
 Every replicated regression goes through this function: village-clustered SEs with Stata's small-sample correction (\texttt{debiased=True}).

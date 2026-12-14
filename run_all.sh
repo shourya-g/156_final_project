@@ -8,6 +8,6 @@ for script in code/0[0-9]_*.py code/99_*.py; do
   $PY "$script"
 done
 
-# Keep the report's copies of the figures in sync; upload report/ to Overleaf.
+# Copy the figures used by the LaTeX report into report/figures/.
 cp output/figures/*.pdf report/figures/
 echo "Copied figures into report/"

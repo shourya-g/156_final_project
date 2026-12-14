@@ -1,7 +1,6 @@
-# Results: Steps 1–4 (data, replication, robustness, assumption checks)
+# Replication results: data, main tables, robustness, assumption checks
 
-Written for both team members, as the basis for the report's Data and Replication sections
-and the video. Everything here is produced by `./run_all.sh` (scripts `code/01`–`06`, `99`).
+Detailed notes behind the report's Data and Replication sections. Everything here is produced by `./run_all.sh` (scripts `code/01`–`06`, `99`).
 Numbers in **bold** are ours; "paper" = published table.
 
 ## Bottom line

@@ -1,4 +1,10 @@
 # report/
 
-The report is written on Overleaf. Export the final .tex/.bib (and PDF) here at the end so the
-repo has a complete copy. Figures/tables come from `output/`.
+LaTeX source of the report.
+
+- `main.tex`: the report
+- `refs.bib`: bibliography
+- `figures/`: figures, copied from `output/figures/` by `run_all.sh`
+- `main.pdf`: compiled report
+
+Compile with `tectonic -X compile main.tex` or `latexmk -pdf main.tex`.

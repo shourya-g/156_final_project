@@ -22,6 +22,6 @@ print(f"\nTotal: {len(allchecks)} numbers; "
       + ", ".join(f"{k} = {v}" for k, v in allchecks.status.value_counts().items()))
 not_match = allchecks[allchecks.status != "match"]
 if len(not_match):
-    print("\nNot exact matches (each is explained in docs/NOTES.md):")
+    print("\nNot exact matches (each is explained in docs/replication_results.md):")
     print(not_match[["table", "column", "item", "kind", "paper", "ours", "status", "note"]]
           .to_string(index=False))
