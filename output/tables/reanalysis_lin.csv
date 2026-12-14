@@ -1,0 +1,11 @@
+outcome,covariates,estimate,se_HC2,n,note
+D: learned result (main sample),district dummies only,0.43999945667476936,0.022329310064058666,2812,
+D: learned result (main sample),district + paper controls,0.43316335976756265,0.022607311532186432,2812,
+Y: bought any condoms (HIV-negative),district only,-0.03340128305868551,0.04001341295311184,956,
+Y: bought any condoms (HIV-negative),district + paper controls,-0.01599451388816417,0.03909793621706035,956,
+Y: number of condoms (HIV-negative),district only,-0.027680505735203524,0.15497539365479046,956,
+Y: number of condoms (HIV-negative),district + paper controls,0.055351699319618,0.1521117263348507,956,
+Y: bought any condoms (HIV-positive),district only,0.33557692307692333,0.0935652871198534,52,
+Y: bought any condoms (HIV-positive),district + paper controls,0.24446157684780406,0.21164579259982672,52,unreliable: few unvouchered people per covariate
+Y: number of condoms (HIV-positive),district only,1.4074175824175836,0.45283902773207285,52,
+Y: number of condoms (HIV-positive),district + paper controls,1.2627060539665893,0.5042089765651071,52,unreliable: few unvouchered people per covariate
