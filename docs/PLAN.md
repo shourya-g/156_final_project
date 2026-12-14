@@ -1,16 +1,14 @@
 # Plan / Task Board
 
 Status: `todo` · `doing` · `review` (PR open) · `done`. Owners: fill in (A = ___, B = ___).
-Update only your own rows; add rows as needed. **Deadline: Sunday 2026-12-13.**
+Update only your own rows; add rows as needed. **Deadline: Tuesday 2026-12-15.**
 
-## Schedule (4 days)
+## Schedule (3 days left as of Sun 12-13)
 | Day | Code | Writing / video |
 |---|---|---|
-| Wed 12-09 | Step 5: experiment re-analysis (4.1–4.3) | Both read RESULTS_STEPS1-4.md; Philip sets up; draft assumptions (2.10) |
-| Thu 12-10 | Step 6: IV re-analysis (4.5–4.8) + sensitivity (5.2, 5.3) | Overleaf skeleton; write Data + Replication |
-| Fri 12-11 | Final figures + LaTeX tables (M6); nice-to-haves only if time | Write Re-analysis, Intro, Conclusion; slide outline |
-| Sat 12-12 | Code appendix; final `./run_all.sh` check | Full report read-through; slides; dry run |
-| Sun 12-13 | — | Record video (20–30 min, both); final edits; **submit** |
+| Sun 12-13 | Step 5: experiment re-analysis (4.1–4.3); start Step 6 (4.5–4.6) | Both read RESULTS_STEPS1-4.md; Philip sets up; draft assumptions (2.10); Overleaf skeleton |
+| Mon 12-14 | Finish Step 6 (4.7–4.8) + sensitivity (5.2, 5.3); final figures + LaTeX tables | Write Data, Replication, Re-analysis; slide outline + slides; record video in the evening if possible |
+| Tue 12-15 | Code appendix; final `./run_all.sh` check | Intro, Conclusion, Contribution; full read-through; record/finish video; **submit** |
 
 **Must-have** for the rubric: 4.1, 4.2, 4.3, 4.5, 4.6, 4.7, 4.8, 5.2, 5.3 + report + video.
 **Nice-to-have** (only if ahead): 4.4 dose-response, 4.9 voucher vs distance, 4.10 IV inequalities.
