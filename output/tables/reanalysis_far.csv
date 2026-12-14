@@ -1,0 +1,9 @@
+group,outcome,method,low,high,touches_grid_edge
+"All (n=1,008)",Bought any condoms,Neyman FAR,-0.22999999999999998,0.1200000000000001,False
+"All (n=1,008)",Number of condoms,Neyman FAR,-0.5999999999999996,0.75,False
+HIV-negative,Bought any condoms,Neyman FAR,-0.25,0.10000000000000009,False
+HIV-negative,Number of condoms,Neyman FAR,-0.7249999999999996,0.6500000000000004,False
+HIV-positive,Bought any condoms,Neyman FAR,-3.0,3.0,True
+HIV-positive,Bought any condoms,FRT-inverted,-3.0,3.0,True
+HIV-positive,Number of condoms,Neyman FAR,-12.0,12.0,True
+HIV-positive,Number of condoms,FRT-inverted,-12.0,12.0,True

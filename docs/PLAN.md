@@ -61,23 +61,23 @@ Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = d
 ## M4. Re-analysis (rubric: 5 pts)
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 4.1 | Z→D: Neyman diff-in-means, pooled vs stratified by district | | todo | Ch 4 Thm 4.1 p.70; Ch 5 p.85–98 |
-| 4.2 | Z→D: FRT (permute within district) | | todo | Ch 3 p.51–54; Ch 5 |
-| 4.3 | Z→D: Lin's estimator; compare SEs to paper's | | todo | Ch 6 p.111–117 |
+| 4.1 | Z→D: Neyman diff-in-means, pooled vs stratified by district | Claude | review | `07`; stratified 0.440 (0.022) |
+| 4.2 | Z→D: FRT (permute within district) | Claude | review | `07`; also ITT on Y by HIV |
+| 4.3 | Z→D: Lin's estimator; compare SEs to paper's | Claude | review | `07`; 0.433 (HC2 0.023) vs paper 0.431 (0.023) |
 | 4.4 | Z→D: dose–response by voucher bins (multi-arm Neyman) | | todo | |
-| 4.5 | Z→D (D→Y context): compliance shares π_c, π_a, π_n; complier characteristics | | todo | Ch 21–22 p.328 |
-| 4.6 | D→Y: Wald/LATE with Z = any, by HIV status (stratified by district) | | todo | Thm 21.1 p.310 |
-| 4.7 | D→Y: TSLS just-identified vs paper's many-instrument TSLS | | todo | Ch 23 p.347–350 |
-| 4.8 | D→Y: weak-IV-robust inference for HIV+ (FAR interval; FRT on ITT) | | todo | Sec 21.4.2 p.314–316 |
-| 4.9 | Incentive vs distance as separate instruments (different compliers) | | todo | |
-| 4.10 | IV inequalities for binary outcome `anycond` | | todo | Thm 22.2 p.330 |
+| 4.5 | Compliance shares; complier characteristics | Claude | review | `08` |
+| 4.6 | D→Y: Wald/LATE with Z = any, by HIV, stratified | Claude | review | `08`; HIV+ not identified (first stage t² ≈ 0.7) |
+| 4.7 | TSLS just-identified vs paper's 20-instrument TSLS | Claude | review | `08` |
+| 4.8 | Weak-IV-robust inference for HIV+ (FAR; FRT) | Claude | review | `08`; FAR unbounded |
+| 4.9 | Incentive vs distance as separate instruments | Claude | review | `08`; voucher-only HIV+ 0.71 (p = 0.38) |
+| 4.10 | IV inequalities for `anycond` | Claude | review | `08`; no significant violation |
 
 ## M5. Assumption checks / sensitivity
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
 | 5.1 | Randomization: balance, voucher distribution vs theoretical (nurse deviation) | Claude | review | `06`, Fig 2 |
-| 5.2 | Exclusion: sensitivity of LATE to a direct effect δ of the incentive | | todo | |
-| 5.3 | Attrition: does Z predict follow-up? simple bounds | Claude / ___ | doing | Z predicts follow-up (p=0.005); bounds = re-analysis |
+| 5.2 | Exclusion: sensitivity of LATE to direct effect δ | Claude | review | `09` |
+| 5.3 | Attrition: does Z predict follow-up? bounds | Claude | review | `09`; +12.2 pts, Lee bounds include 0 |
 | 5.4 | SUTVA discussion (couples, village spillovers) | | todo | Ch 2 p.41–46 |
 
 ## M6. Figures and tables (final versions)
