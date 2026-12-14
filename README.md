@@ -61,8 +61,17 @@ Outputs go to `output/tables/` and `output/figures/`.
 
 Start with [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) and [docs/TEAM.md](docs/TEAM.md).
 
+## Reference PDFs (not in the repo)
+
+Download these into `docs/references/` (they are git-ignored, so they stay local):
+- Textbook: Ding, *A First Course in Causal Inference*: https://arxiv.org/pdf/2305.18793
+  -> save as `docs/references/ding_causal_inference.pdf`
+- Paper (author manuscript): https://pmc.ncbi.nlm.nih.gov/articles/PMC3114424/
+  -> save as `docs/references/thornton_2008_aer.pdf` (cite the AER version:
+  doi:10.1257/aer.98.5.1829)
+
 ## License / attribution
 
-Original data and code © 2008 American Economic Association, data under CC BY 4.0 and code
-under BSD-3 (see `data/raw/113268-V1/LICENSE.txt`). The PDFs in `docs/references/` are
-copyrighted and included for our private use only; **keep this repository private**.
+Original data and code (c) 2008 American Economic Association, data under CC BY 4.0 and code
+under BSD-3 (see `data/raw/113268-V1/LICENSE.txt`). Source: openICPSR project 113268,
+doi:10.3886/E113268V1.

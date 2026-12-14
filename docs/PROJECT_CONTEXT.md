@@ -242,4 +242,6 @@ Newest at the bottom. Format: date — decision — why — who.
   docs/RESULTS_STEPS1-4.md. Key new findings: voucher lottery deviated from plan; vouchers
   predict follow-up (differential attrition).
 - 2026-12-09 — Deadline confirmed: Sunday 2026-12-13. Scope trimmed to must-haves (PLAN.md).
+- 2026-12-13 — Repo to be made public (so a partner's agent can read it). Textbook + paper
+  PDFs removed from the repo and its history; git-ignored, download links in README.
 - PENDING — Who leads which part; slides tool.
