@@ -292,7 +292,7 @@ F. Drop one district & 0.202 to 0.244 & --- \\
 The demand result barely moves; dropping covariates changes almost nothing, which is what randomization predicts (covariates only add precision). The HIV-positive effect is always between 1.3 and 1.4 condoms, but whether it is ``significant at 10\%'' or ``significant at 5\%'' or neither depends on reasonable choices. This motivates the re-analysis: the HIV-positive result rests on 52 people, only 19 of whom did not learn their result.
 
 \subsection{Appraising the assumptions}\label{sec:appraise}
-\emph{Randomization, relevance and monotonicity look credible overall, but we find three issues the paper does not discuss: a deviation from the planned voucher lottery, voucher-dependent attrition, and a much weaker first stage for HIV-positive people than the published $F$-statistics suggest.}
+\emph{Randomization, relevance and monotonicity look credible overall, but we find three issues the paper underplays or does not discuss: a deviation from the planned voucher lottery, voucher-dependent attrition, and a much weaker first stage for HIV-positive people than the published $F$-statistics suggest.}
 
 \paragraph{Balance (randomization).} Table~\ref{tab:balance} replicates Table~3: each baseline covariate is regressed on the five randomized terms. We match 89 of 91 numbers; the other two have the same magnitude as ours but the opposite sign (HIV status on distance, education on amount), which we checked against the published PDF and believe are typesetting errors. We add a joint $F$-test of all five randomized terms, which the paper does not report. Five covariates are clearly balanced ($p\geq 0.26$), but sex ($p=0.050$) and age ($p=0.045$) are borderline. Voucher recipients are 2.0 years older (SE 0.99). The paper prints three stars on this coefficient, but $2.034/0.993=2.05$ implies $p\approx 0.04$. With seven covariates, one or two borderline $p$-values are not unusual under true randomization, but together with the lottery deviation below they deserve to be reported.
 
@@ -319,7 +319,7 @@ Used condom in 2004 & 2,374 & 0.006 (0.029) & $-$0.061 (0.045) & 0.041 (0.028) &
 \end{threeparttable}
 \end{table}
 
-\paragraph{Was the lottery followed?} The replication package includes the planned voucher distribution, so we can compare it with the realized one (Table~\ref{tab:lottery}, Figure~\ref{fig:lottery}). In every district far fewer people drew \$0 than planned, and the mean voucher is about \$0.22 higher than planned, which the paper acknowledges in its footnote~5. Kolmogorov--Smirnov tests reject equality of the planned and actual distributions in every district ($p<0.001$). The paper suggests this is harmless. That is plausible if the extra draws were random, but if field staff sometimes let a respondent redraw a \$0 voucher, then who received a voucher could depend on respondent characteristics, and Assumption~1 would fail for exactly the variable everything relies on. The mild age imbalance above is consistent with this concern but does not prove it.
+\paragraph{Was the lottery followed?} The replication package includes the planned voucher distribution, so we can compare it with the realized one (Table~\ref{tab:lottery}, Figure~\ref{fig:lottery}). In every district far fewer people drew \$0 than planned, and the mean voucher is about \$0.22 higher than planned. Kolmogorov--Smirnov tests reject equality of the planned and actual distributions in every district ($p<0.001$). The paper acknowledges the deviation, raises the possibility that some respondents were allowed to redraw a \$0 voucher, and reports that results do not change when the nurses whose distributions deviated are dropped. We cannot repeat that check, because the public data do not identify nurses. The deviation is harmless if the extra draws were random, but if redraws depended on respondent characteristics, Assumption~1 would fail for exactly the variable everything relies on. The mild age imbalance above is consistent with this concern but does not prove it.
 
 \begin{table}[H]
 \centering\small
@@ -346,7 +346,7 @@ All & 2,812 & 0.31 & 0.22 & \$0.79 & \$1.01 \\
 
 \paragraph{Relevance and first-stage strength.} Overall the instruments are very strong ($F=75$ and $193$). But the effect for HIV-positive people is identified only from the 52 HIV-positive people, and the large $F$-statistic for $D\times H$ is largely mechanical: the instruments interacted with $H$ predict $D\times H$ well partly because $D\times H$ is zero whenever $H$ is zero. Section~\ref{sec:re-iv} shows that the first stage for HIV-positive people alone is weak.
 
-\paragraph{Exclusion, monotonicity and SUTVA.} Monotonicity is credible because a voucher only adds money for collecting a result. Exclusion is the most debatable, because the voucher pays cash. The design limits the obvious channel: condoms at follow-up could only be bought from the 30 cents handed out at that interview, not from the voucher money received two months earlier. Indirect channels remain (for example, a voucher could make a respondent feel more positive toward the study team, or the cash could change other spending). We quantify how large a direct effect would need to be in Section~\ref{sec:re-sens}. SUTVA could fail through information spillovers within villages; the paper randomizes at the individual level, so clustering by village handles correlated errors but does not identify spillovers. We cannot test SUTVA with these data.
+\paragraph{Exclusion, monotonicity and SUTVA.} Monotonicity is credible because a voucher only adds money for collecting a result. Exclusion is the most debatable, because the voucher pays cash. The design limits the obvious channel: condoms at follow-up could only be bought from the 30 cents handed out at that interview, not from the voucher money received two months earlier. Indirect channels remain (for example, a voucher could make a respondent feel more positive toward the study team, or the cash could change other spending). We quantify how large a direct effect would need to be in Section~\ref{sec:re-sens}. SUTVA is a real concern here for two reasons. First, the sample contains married couples from the same households, and each spouse drew their own voucher. A spouse's voucher can change whether the partner learns their result (couples may travel to the results center together), and buying condoms is a joint decision, so one person's outcome can depend on the partner's voucher. Second, information about results or about the study can spread within villages. The voucher was randomized at the individual level, so clustering by village corrects the standard errors for correlated outcomes but does not remove or identify spillovers. The public data contain no household identifier, so we cannot link spouses or test SUTVA directly. If spillovers are positive (for example, a vouchered spouse makes an unvouchered partner more likely to learn their result too), they raise the outcomes of the no-voucher group and bias the ITT toward zero.
 
 %======================================================================
 \section{Re-analysis with course methods}\label{sec:re}
@@ -581,7 +581,45 @@ Script & Purpose \\
 \end{tabular}
 \end{center}
 
-\paragraph{Core re-analysis code.} The design-based estimators used in Section~\ref{sec:re} are listed below in full.
+\paragraph{Full code.} Every script is listed below in run order, followed by the two helper modules. Each script starts with a header that says what it does, why, its inputs and outputs, and the textbook sections it uses.
+
+\subsection*{\texttt{00\_check\_setup.py}}
+\lstinputlisting{code/00_check_setup.py}
+
+\subsection*{\texttt{01\_clean.py}}
+\lstinputlisting{code/01_clean.py}
+
+\subsection*{\texttt{02\_summary\_stats.py}}
+\lstinputlisting{code/02_summary_stats.py}
+
+\subsection*{\texttt{03\_replicate\_table4.py}}
+\lstinputlisting{code/03_replicate_table4.py}
+
+\subsection*{\texttt{04\_replicate\_iv.py}}
+\lstinputlisting{code/04_replicate_iv.py}
+
+\subsection*{\texttt{05\_robustness.py}}
+\lstinputlisting{code/05_robustness.py}
+
+\subsection*{\texttt{06\_assumption\_checks.py}}
+\lstinputlisting{code/06_assumption_checks.py}
+
+\subsection*{\texttt{07\_reanalysis\_experiment.py}}
+\lstinputlisting{code/07_reanalysis_experiment.py}
+
+\subsection*{\texttt{08\_reanalysis\_iv.py}}
+\lstinputlisting{code/08_reanalysis_iv.py}
+
+\subsection*{\texttt{09\_sensitivity.py}}
+\lstinputlisting{code/09_sensitivity.py}
+
+\subsection*{\texttt{99\_collect\_replication\_check.py}}
+\lstinputlisting{code/99_collect_replication_check.py}
+
+\subsection*{\texttt{utils.py}}
+\lstinputlisting{code/utils.py}
+
+\subsection*{\texttt{design.py}}
 \lstinputlisting{code/design.py}
 
 \section{AI-use statement}

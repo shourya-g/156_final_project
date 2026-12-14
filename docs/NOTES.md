@@ -19,7 +19,8 @@ biased (people who choose to learn may be more careful anyway). **Design trick:*
 voucher and the distance were randomized, so they shift *who learns* for reasons unrelated
 to the person → use them as **instruments** for "learned status".
 **Answer:** among sexually active people, learning you're HIV-positive increases condom
-purchases a bit (about 1.4–1.7 more condoms, marginally significant; based on only 52 HIV+
+purchases a bit (about 1.39 more condoms, p = 0.07; the printed 1.689 is the HIV+ minus HIV−
+difference, not the HIV+ effect; based on only 52 HIV+
 people); learning you're HIV-negative has no effect. Policy message: door-to-door testing is
 an expensive way to raise condom demand; incentives are a cheap way to raise result pick-up.
 

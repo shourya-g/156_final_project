@@ -78,7 +78,7 @@ Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = d
 | 5.1 | Randomization: balance, voucher distribution vs theoretical (nurse deviation) | Claude | review | `06`, Fig 2 |
 | 5.2 | Exclusion: sensitivity of LATE to direct effect δ | Claude | review | `09` |
 | 5.3 | Attrition: does Z predict follow-up? bounds | Claude | review | `09`; +12.2 pts, Lee bounds include 0 |
-| 5.4 | SUTVA discussion (couples, village spillovers) | | todo | Ch 2 p.41–46 |
+| 5.4 | SUTVA discussion (couples, village spillovers) | Claude | review | report §3.6: spouses in sample, no household ID |
 
 ## M6. Figures and tables (final versions)
 | # | Task | Owner | Status | Notes |
@@ -95,13 +95,13 @@ Summary of Steps 1–4: [RESULTS_STEPS1-4.md](RESULTS_STEPS1-4.md). "review" = d
 | 7.4 | Replication | | todo | |
 | 7.5 | Re-analysis | | todo | |
 | 7.6 | Conclusion + Contribution | | todo | |
-| 7.7 | Code appendix; bibliography | | todo | |
+| 7.7 | Code appendix; bibliography | Claude | review | all scripts listed; run_all.sh syncs report/code + figures |
 | 7.8 | Full read-through by both | both | todo | |
 
 ## M8. Slides + video
 | # | Task | Owner | Status | Notes |
 |---|---|---|---|---|
-| 8.1 | Slide outline (20–30 min, ~15–20 slides) | | todo | |
-| 8.2 | Slides | | todo | |
+| 8.1 | Slide outline (20–30 min, ~15–20 slides) | Philip + Claude | review | `slides/slides_wireframe_v2.pdf` (21 slides, 26.5 min) |
+| 8.2 | Slides | Shourya | doing | PowerPoint agent from `slides/POWERPOINT_PROMPT.md` + `slides/assets/` |
 | 8.3 | Dry run (each presents the other's part once) | both | todo | |
 | 8.4 | Record + check length 20–30 min | both | todo | |

@@ -124,7 +124,8 @@ Economic Review* 98(5): 1829–1863. doi:10.1257/aer.98.5.1829
   - Table 6 (first stage, sexually active, n = 1,008): F = 74.98 (got results) and 193.29
     (got × HIV).
   - Table 7 (IV, sexually active, n = 1,008): coefficient on Got × HIV for number of condoms
-    = +1.689 (5% level); for any purchase = +0.248 (n.s.). Coefficient on Got (= effect for
+    = +1.689 (5% level), but this is the HIV+ minus HIV− *difference*; the HIV+ effect itself is
+    Got + Got×HIV = 1.39 (p = 0.07). For any purchase = +0.248 (n.s.). Coefficient on Got (= effect for
     HIV-negatives) ≈ 0 (−0.069 and −0.303).
   - Other tables: 1 attrition/acceptance; 2 summary stats; 3 balance; 5 heterogeneity;
     8 probit/biprobit; 9–11 beliefs; 12 costs. Figures: 1 map; 2 voucher distribution;
@@ -245,4 +246,13 @@ Newest at the bottom. Format: date — decision — why — who.
   **Tuesday 2026-12-15**. Scope trimmed to must-haves (PLAN.md).
 - 2026-12-13 — Repo to be made public (so a partner's agent can read it). Textbook + paper
   PDFs removed from the repo and its history; git-ignored, download links in README.
-- PENDING — Who leads which part; slides tool.
+- 2026-12-14 — Checked against the paper: (a) condoms at follow-up could only be bought with
+  the ~30¢ given at the interview (supports exclusion); (b) Table 3 prints 2.034*** for age
+  with SE 0.993 (p ≈ 0.04, so ** at most); (c) the paper discusses the lottery deviation in
+  the main text (possible redraws; robust to dropping deviating nurses), so we say it
+  "underplays", not "does not discuss". Nurse IDs and household IDs are not in the public data.
+- 2026-12-14 — Slides: PowerPoint, built by an AI agent from `slides/POWERPOINT_PROMPT.md`;
+  `slides/build_slides.py` is the single source of slide text (wireframe PDF + prompt).
+  Split: Philip 13 min, Shourya 11.5 min, both 2 min (26.5 min). No word-for-word script.
+- 2026-12-14 — Code appendix prints every script (appendix doesn't count toward the page limit).
+- PENDING — Exact due time on Tuesday 12-15.
