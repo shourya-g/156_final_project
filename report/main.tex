@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\usepackage{setspace}
+\setstretch{1.12}
+\emergencystretch=3em
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\REP}{\textsc{[Replicated]}}
+\newcommand{\PAP}[1]{\textsc{[Paper, #1]}}
+\newcommand{\OURS}{\textsc{[Ours]}}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,frame=single,columns=fullflexible,
+        keywordstyle=\color{blue!60!black},commentstyle=\color{gray},language=Python,
+        showstringspaces=false,literate={—}{{---}}1}
+
+\title{Do Cash Incentives to Learn One's HIV Status Change Behavior?\\
+\large A Replication and Design-Based Re-analysis of \citet{thornton2008}}
+\author{Philip Chiu \and Shourya Goyal\\[2pt]
+\small STAT 156: Causal Inference, UC Berkeley, Fall 2026}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \citet{thornton2008} randomized cash vouchers for learning one's HIV test result in rural Malawi and used them, together with randomized distances to the results centers, as instruments to estimate the effect of learning one's HIV status on condom purchases. Using the public replication data, we reproduce 481 of the 489 published numbers we compared to the printed precision, including the first-stage $F$-statistics of 74.98 and 193.29 and every coefficient in the main IV table. We then re-analyze the experiment with the design-based tools of \citet{ding2024}: stratified Neyman estimation, Fisher randomization tests, Lin's covariate adjustment, the Wald/LATE estimator with one binary instrument, Fieller--Anderson--Rubin confidence sets, IV inequalities, exclusion-restriction sensitivity, and Lee bounds for attrition. The demand result is very robust: any voucher raises the share learning their result by 0.44 (SE 0.02), from about 34\% to 79\%. The behavioral result for HIV-negative people (no effect) is also robust. The headline result for the 52 HIV-positive people is not: with one binary instrument the first stage is too weak to estimate it (the 95\% Fieller--Anderson--Rubin set is unbounded), and the paper's estimate depends on combining voucher and distance instruments.
+\end{abstract}
+
+\section*{Contribution statement}
+\textit{[To be written by Philip and Shourya: who did what. If omitted, the rubric assumes an equal split.]}
+
+\section*{Note on labels}
+Throughout, \REP{} marks a number we computed that matches the published table, \PAP{Table $k$} marks a number quoted from the paper, and \OURS{} marks a new number from our re-analysis. All code is in the public repository (Appendix~\ref{app:code}); every number in this report is produced by \texttt{./run\_all.sh}.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+\emph{We ask whether learning one's HIV status changes sexual behavior, replicate Thornton's answer, and re-check it with the simplest valid methods from the course.}
+
+HIV testing was promoted in the 2000s as a prevention tool on the assumption that people who learn their status protect themselves and their partners. \citet{thornton2008} tests both halves of this assumption with a field experiment in rural Malawi in 2004. After door-to-door HIV testing, each respondent drew a voucher worth \$0 to \$3 that paid out only if they collected their result at a temporary results center, and the centers were placed at random locations, so the distance to them was random too. The paper reaches two conclusions. First, demand for learning one's status is very price-sensitive: only 34\% learned their result without a voucher, and even a small voucher doubled that share. Second, using the vouchers and distances as instruments for learning one's result, sexually active HIV-positive people who learned their status bought more condoms two months later (about 1.4 more condoms, with $p=0.07$), while HIV-negative people did not change their purchases.
+
+Our re-analysis asks a narrower question: \emph{does the HIV-positive result survive when we analyze the experiment the way it was designed}, as a stratified randomized experiment with one binary encouragement (any voucher) and noncompliance? We find that the demand result and the HIV-negative null are robust to every method, but that the HIV-positive effect cannot be estimated with one binary instrument. Only 10 of the 52 HIV-positive people drew no voucher, and the first stage in that group is too weak to rule out any effect size. The paper's estimate relies on combining 20 voucher and distance instruments, and it loses significance when either set is used alone.
+
+Section~\ref{sec:data} describes the data, Section~\ref{sec:rep} replicates and appraises the paper, Section~\ref{sec:re} presents the re-analysis, and Section~\ref{sec:concl} concludes.
+
+%======================================================================
+\section{Data}\label{sec:data}
+%======================================================================
+\emph{We rebuild the paper's samples from the public replication package exactly, and the summary statistics match the published Table~2.}
+
+\paragraph{Source.} The data are the AEA replication package for \citet{thornton2008}, distributed on openICPSR as project 113268 \citep{thornton_data}. It contains one individual-level Stata file (\nolinkurl{Thornton-HIV-Testing-Data.dta}, 4,820 rows), the theoretical voucher distribution (\nolinkurl{Theoretical-Dist.-of-Incentives.dta}), and the author's Stata code (\nolinkurl{Thornton-HIV-Testing-AER.do}). The data come from the Malawi Diffusion and Ideational Change Project panel in three districts (Mchinji, Balaka, Rumphi). We read the file with \texttt{pandas.read\_stata(..., convert\_categoricals=False)} and never edit the raw file.
+
+\paragraph{Cleaning and samples.} Our cleaning script (\texttt{01\_clean.py}) follows the sample rules in the author's \texttt{.do} file and constructs the variables the paper uses: the voucher amount and its square, the distance to the assigned center and its square, the indicator for any voucher, and the instrument--covariate interactions. Table~\ref{tab:samples} shows the sample funnel. Every count matches the paper.
+
+\begin{table}[H]
+\centering\small
+\caption{Samples used in the analysis \REP}\label{tab:samples}
+\begin{tabular}{lrl}
+\toprule
+Sample & $N$ & Used for \\
+\midrule
+Main sample: tested, accepted, with covariates & 2,812 & Demand for results (Tables 3--4) \\
+\quad villages / results-center zones & 119 / 16 & clustering \\
+Eligible for follow-up (Balaka and Rumphi) & 2,021 & attrition (Table 1C) \\
+Re-interviewed at follow-up & 1,524 & summary statistics (Table 2) \\
+IV sample: re-interviewed and sexually active in 2004 & 1,008 & condom outcomes (Tables 6--8) \\
+\quad of which HIV-positive & 52 & HIV-positive effect \\
+\quad villages in the IV sample & 57 & clustering \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Key variables.} In the notation of \citet{ding2024}, the instrument is $Z_i=1\{\text{voucher}_i>0\}$ (Stata variable \texttt{any}); the treatment received is $D_i=1\{\text{learned HIV result}\}$ (\texttt{got}); and the outcomes are $Y_i=1\{\text{bought any condoms at follow-up}\}$ (\texttt{anycond}) and the number of condoms bought (\texttt{numcond}). At the end of the follow-up interview each respondent was given about 30 cents and could buy condoms only out of that money (5 cents for a pack of three, up to 18 condoms), so purchase is observed rather than self-reported, and by design it cannot be paid for with the earlier voucher \citep[p.~1837]{thornton2008}. HIV status from the 2004 test (\texttt{hiv2004}) is measured before the voucher draw, so it defines pre-treatment subgroups. The paper's controls are sex, age, age squared, simulated average distance (\texttt{simaverage}, which adjusts for where a village's possible center locations were) and district.
+
+\paragraph{Summary statistics.} Table~\ref{tab:summary} reports selected rows of the paper's Table~2. Of the 82 means and standard deviations we compared, 80 match the printed value and the other two differ only by rounding (age SD 13.65 vs 13.66; one follow-up mean 0.373 vs 0.372). The typical respondent is 33 years old with 3.6 years of schooling, and 6.3\% are HIV-positive. The mean voucher is about \$1, roughly a day's wage. Overall 69\% learned their result, but only 34\% of those without a voucher did, which previews the first main result. At follow-up 24\% bought condoms, mostly the three-condom pack.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Summary statistics: selected rows of Table~2 \REP}\label{tab:summary}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Main sample ($N=2{,}812$)} & \multicolumn{2}{c}{Follow-up ($N=1{,}524$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Variable & Ours & Paper & Ours & Paper \\
+\midrule
+Male & 0.463 & 0.46 & 0.458 & 0.46 \\
+Age (years) & 33.38 & 33.4 & 34.59 & 34.6 \\
+Years of education & 3.64 & 3.6 & 3.83 & 3.8 \\
+HIV positive & 0.063 & 0.063 & 0.048 & 0.048 \\
+Ever tested before 2004 & 0.181 & 0.181 & 0.217 & 0.217 \\
+Had sex in 2004 & 0.761 & 0.761 & 0.759 & 0.759 \\
+Voucher amount (US\$) & 1.007 & 1.01 & 1.048 & 1.05 \\
+Distance to results center (km) & 2.016 & 2.02 & 2.198 & 2.20 \\
+Learned HIV result ($D$) & 0.692 & 0.69 & 0.719 & 0.72 \\
+Learned result, no voucher & 0.341 & 0.34 & 0.366 & 0.37 \\
+Bought condoms at follow-up ($Y$) & --- & --- & 0.240 & 0.24 \\
+Number bought, if any & --- & --- & 3.66 & 3.66 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Source: \texttt{output/tables/table2\_summary.csv}. Paper values from Table~2 of \citet{thornton2008}. Full table (25 rows, with SDs) is in the repository.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Differences between the public data and the paper.} The public file is complete for the paper's main analysis, with two small exceptions. Table~1B column~2 uses a belief variable (\texttt{likenow}) that is not in the public data; we approximate it with the prior belief of infection, so that column only matches approximately (its sample is 2,666 instead of 2,682). Two robustness checks in the paper cannot be reproduced: excluding centers more than 9~km away (the maximum distance in the public data is 5.2~km) and excluding deviating nurses (there is no nurse identifier). Neither affects the main tables.
+
+%======================================================================
+\section{Replication}\label{sec:rep}
+%======================================================================
+\emph{The paper identifies the effect of learning one's HIV status with instrumental variables built from two randomized assignments, and we reproduce its main tables essentially exactly; its demand result is robust, but its HIV-positive condom result is fragile.}
+
+\subsection{Identification strategy and why it is needed}
+\emph{Learning one's result is a choice, so a direct comparison of learners and non-learners is confounded, and the paper uses the randomized voucher and distance as instruments.}
+
+People who choose to collect their result may differ from those who do not in ways that also affect condom buying (for example, health concern or ability to travel). So the comparison $\E[Y\mid D=1]-\E[Y\mid D=0]$ does not identify a causal effect. The experiment randomized two things that change $D$ but, by design, should affect $Y$ only through $D$: the voucher and the location of the results center. This is an \emph{encouragement design} \citep[Ch.~21]{ding2024}. The paper's first question (the demand for learning one's status) is the effect of the encouragement $Z$ on $D$, which needs only randomization. The second question (the effect of learning one's status) is an effect of $D$ on $Y$ and needs the instrumental-variable (IV) assumptions below.
+
+\paragraph{Estimating equations.} For the demand result the paper regresses $D$ on the randomized terms (Table~4):
+\begin{equation}\label{eq:t4}
+D_i = \alpha + \beta_1 Z_i + \beta_2 A_i + \beta_3 A_i^2 + \beta_4 \text{dist}_i + \beta_5\text{dist}_i^2 + X_i^\top\gamma + \varepsilon_i,
+\end{equation}
+where $A_i$ is the voucher amount. For behavior it estimates, by two-stage least squares (TSLS),
+\begin{equation}\label{eq:t7}
+Y_i = \alpha + \tau_{-}\, D_i + \delta\, (D_i\times H_i) + \lambda H_i + X_i^\top\gamma + \varepsilon_i,
+\end{equation}
+where $H_i$ indicates HIV-positive. The effect for HIV-negative people is $\tau_-$ and the effect for HIV-positive people is $\tau_+=\tau_-+\delta$. The two endogenous regressors, $D$ and $D\times H$, are instrumented by 20 terms: $\{Z, A, A^2, \text{dist}, \text{dist}^2\}$ interacted with $\{1, \text{male}, H, \text{male}\times H\}$. Standard errors are clustered by village. The controls $X$ are sex, age, age$^2$, simulated average distance and district.
+
+\subsection{Assumptions in words and in math}\label{sec:assump}
+\emph{The IV estimate is the average effect for compliers only if five assumptions hold; we state each in words and in potential-outcome notation.}
+
+Write $D_i(z)$ for whether person $i$ would learn their result under voucher status $z$, and $Y_i(z,d)$ for their condom purchases under voucher $z$ and learning status $d$. For clarity we state the assumptions for the binary instrument $Z$; the paper's multi-valued instruments need the same assumptions for every voucher amount and distance.
+
+\begin{enumerate}
+\item \textbf{Randomization (ignorability of the instrument).} The voucher was drawn by lottery, with different probabilities in each district, so within a district it is independent of everything about the person:
+\[ Z_i \indep \{D_i(1),D_i(0),Y_i(z,d) \text{ for all } z,d\} \mid \text{district}_i. \]
+\item \textbf{Relevance.} The voucher changes the probability of learning one's result: $\E[D_i(1)-D_i(0)]\neq 0$. A \emph{strong} instrument needs this difference to be large relative to its standard error.
+\item \textbf{Exclusion restriction.} The voucher affects condom purchases only through learning one's result: $Y_i(1,d)=Y_i(0,d)=Y_i(d)$ for $d\in\{0,1\}$. This could fail because the voucher pays cash (up to \$3), which could be spent on condoms.
+\item \textbf{Monotonicity (no defiers).} A voucher never stops anyone from learning their result: $D_i(1)\geq D_i(0)$ for all $i$. This is very plausible, since the voucher only adds money.
+\item \textbf{SUTVA.} A person's outcomes depend only on their own voucher, and there is one version of treatment. This could fail if neighbors share information or vouchers in the same village.
+\end{enumerate}
+
+Under these assumptions, the population splits into three \emph{compliance types} \citep{angrist1996}: always-takers ($D_i(1)=D_i(0)=1$), never-takers ($D_i(1)=D_i(0)=0$) and compliers ($D_i(1)=1, D_i(0)=0$). The Wald ratio identifies the average effect for compliers, the local average treatment effect \citep[LATE;][]{imbens1994} or complier average causal effect \citep[Thm~21.1]{ding2024}:
+\begin{equation}\label{eq:late}
+\tau_c = \E[Y_i(1)-Y_i(0)\mid D_i(1)>D_i(0)] = \frac{\E[Y\mid Z=1]-\E[Y\mid Z=0]}{\E[D\mid Z=1]-\E[D\mid Z=0]}.
+\end{equation}
+The paper notes that its estimates are LATEs (p.~1848), but with 20 instruments the estimand is a weighted average of several LATEs, with weights that are hard to interpret.
+
+\subsection{Main result 1: the demand for learning one's HIV status}
+\emph{Any voucher raises the share learning their result by 43 percentage points, and every one of the 121 numbers in Table~4 replicates.}
+
+Table~\ref{tab:t4} reproduces the OLS columns of the paper's Table~4, and Figure~\ref{fig:fig3} shows the raw data. Receiving any voucher raises the probability of learning one's result by 0.431 (SE 0.023), from 34\% to about 79\%. Larger vouchers help further but with diminishing returns (amount $0.274$, amount$^2$ $-0.063$ in column~3). Each extra kilometer to the center lowers attendance by 7.6 points, but the paper's ``over 1.5 km'' indicator is small and not significant ($-0.037$, SE 0.023). HIV-positive people are 5.5 points less likely to collect their result. Our probit marginal effects (columns 6--10 of the paper) also match.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Effect of the voucher and distance on learning one's HIV result (paper Table~4, OLS) \REP}\label{tab:t4}
+\begin{tabular}{lccccc}
+\toprule
+Dependent variable: learned result ($D$) & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Any voucher ($Z$) & 0.431*** & 0.309*** & 0.218*** & 0.220*** & 0.219*** \\
+ & (0.023) & (0.026) & (0.029) & (0.029) & (0.029) \\
+Amount (US\$) & & 0.091*** & 0.274*** & 0.274*** & 0.273*** \\
+ & & (0.012) & (0.036) & (0.035) & (0.036) \\
+Amount$^2$ & & & $-$0.063*** & $-$0.063*** & $-$0.063*** \\
+ & & & (0.011) & (0.011) & (0.011) \\
+Distance (km) & & & & $-$0.076*** & \\
+ & & & & (0.027) & \\
+Distance$^2$ & & & & 0.010** & \\
+ & & & & (0.005) & \\
+Over 1.5 km & & & & & $-$0.037 \\
+ & & & & & (0.023) \\
+HIV positive & $-$0.055* & $-$0.052 & $-$0.050 & $-$0.058* & $-$0.055* \\
+ & (0.031) & (0.032) & (0.032) & (0.031) & (0.031) \\
+\midrule
+Observations & 2,812 & 2,812 & 2,812 & 2,812 & 2,812 \\
+$R^2$ & 0.18 & 0.20 & 0.21 & 0.21 & 0.21 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Controls (not shown): male, age, district dummies; columns 4--5 add simulated average distance. Standard errors clustered by village (119 clusters) in parentheses. * $p<0.10$, ** $p<0.05$, *** $p<0.01$. Every coefficient and SE equals the published value at the printed precision. Source: \texttt{output/tables/table4.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig3_attendance_by_incentive.pdf}
+\caption{Share learning their HIV result by voucher status (A) and voucher amount (B), main sample \REP{} (paper Figure~3). Even the smallest vouchers roughly double attendance.}\label{fig:fig3}
+\end{figure}
+
+\subsection{Main result 2: the effect of learning one's status on condom purchases}
+\emph{The IV estimates and first-stage $F$-statistics replicate exactly; the HIV-positive effect on the number of condoms is 1.39 with $p=0.07$, not the often-quoted 1.69.}
+
+\paragraph{First stage (Table~6).} We reproduce all 94 numbers in Table~6, including the joint $F$-statistics of the 20 excluded instruments, 74.98 for $D$ and 193.29 for $D\times H$ \REP. These are village-clustered Wald tests, and both exceed the usual rule-of-thumb threshold of 10 \citep{staiger1997} by a wide margin. We return to what the second $F$-statistic really measures in Section~\ref{sec:re-iv}.
+
+\paragraph{Second stage (Table~7).} Table~\ref{tab:t7} reproduces columns 1--4 of Table~7. A reading guide is needed because the table reports $\tau_-$ (``Got results'') and the \emph{difference} $\delta$ (``Got results $\times$ HIV''), not the HIV-positive effect itself. The bottom rows add the HIV-positive effect $\tau_+=\tau_-+\delta$ with its clustered SE, which the paper does not print.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Effect of learning one's HIV result on condom purchases (paper Table~7, cols.~1--4) \REP}\label{tab:t7}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Bought any condoms} & \multicolumn{2}{c}{Number of condoms} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& OLS & IV & OLS & IV \\
+& (1) & (2) & (3) & (4) \\
+\midrule
+Got results ($\hat\tau_-$, HIV-negative effect) & $-$0.022 & $-$0.069 & $-$0.193 & $-$0.303 \\
+ & (0.025) & (0.062) & (0.148) & (0.285) \\
+Got results $\times$ HIV ($\hat\delta$, difference) & 0.418*** & 0.248 & 1.778*** & 1.689** \\
+ & (0.143) & (0.169) & (0.564) & (0.784) \\
+HIV positive & $-$0.175** & $-$0.073 & $-$0.873*** & $-$0.831** \\
+ & (0.085) & (0.123) & (0.275) & (0.375) \\
+\midrule
+\textit{HIV-positive effect} $\hat\tau_+=\hat\tau_-+\hat\delta$ \OURS & 0.396 & 0.180 & 1.586 & 1.386 \\
+ & (0.146) & (0.170) & (0.571) & (0.750) \\
+\quad $p$-value for $\tau_+=0$ & 0.01 & 0.30 & 0.01 & 0.07 \\
+\midrule
+Observations & 1,008 & 1,008 & 1,008 & 1,008 \\
+Mean of outcome & 0.26 & 0.26 & 0.95 & 0.95 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Sample: sexually active respondents in Balaka and Rumphi who were re-interviewed. Controls: male, age, age$^2$, simulated average distance, Rumphi. IV columns instrument $D$ and $D\times H$ with 20 terms (see text). SEs clustered by village (57 clusters). The HIV-positive effect rows are computed from the same fit; $p$-values use a $t$ distribution with $G-1=56$ degrees of freedom. Source: \texttt{output/tables/table7.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Two conclusions follow. For HIV-negative people, learning one's status has no detectable effect on condom purchases ($-0.069$, SE 0.062, for any purchase). For HIV-positive people, the IV point estimates are positive: 0.18 for any purchase ($p=0.30$) and 1.39 more condoms ($p=0.07$). The paper's abstract describes HIV-positive learners as ``three times more likely to purchase condoms'' \PAP{Table 8}; that statement comes from the probit and bivariate-probit columns of Table~8, while the linear IV for the 52 HIV-positive people alone gives 0.273 (SE 0.200) \PAP{Table 8, col.~2}, which is not significant. The paper's bivariate probit (Table~8, column~4) fixes the error correlation for HIV-positive people at the HIV-negative value because the model does not converge otherwise; it is outside the course methods and we do not reproduce it. Figure~\ref{fig:fig5} shows the raw comparison behind these estimates.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig5_condoms_by_learning_and_hiv.pdf}
+\caption{Share buying condoms at follow-up, by HIV status and whether the person learned their result \REP{} (paper Figure~5). Panel A uses the \texttt{.do}-file sample; panel B uses the sample described in the paper's figure note. These are raw (confounded) comparisons, not causal effects.}\label{fig:fig5}
+\end{figure}
+
+\subsection{Robustness checks}\label{sec:robust}
+\emph{The demand result does not move under any check we tried, while the HIV-positive condom effect keeps its size but its $p$-value ranges from 0.03 to 0.12.}
+
+The paper's own robustness checks (dropping far-away centers and deviating nurses) cannot be reproduced with the public data, so we designed our own (\texttt{05\_robustness.py}). Each check varies one analysis choice that a reasonable analyst could have made differently: (B) adding results-center fixed effects, since the 16 centers serve as natural geographic units; (C) clustering by results-center zone instead of village, to allow for correlation across neighboring villages; (D) dropping all covariates, which randomization should make harmless; (E) the specification in the author's posted \texttt{.do} file, which uses 12 instruments and differs from the published one; and (F) dropping one district at a time. Table~\ref{tab:robust} and Figure~\ref{fig:robust} summarize them.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Robustness of the two main results \OURS}\label{tab:robust}
+\begin{tabular}{lcc}
+\toprule
+& Any voucher $\to$ learned & HIV-positive effect on \\
+Variant & (Table 4, col.~3) & number of condoms (Table 7, col.~4) \\
+\midrule
+A. Published specification & 0.218 (0.029) & 1.39 (0.75), $p=0.07$ \\
+B. Results-center fixed effects & 0.212 (0.030) & 1.35 (0.78), $p=0.09$ \\
+C. Cluster by zone & 0.218 (0.024) [16 cl.] & 1.39 (0.78), $p=0.12$ [9 cl.] \\
+D. No covariates & 0.222 (0.029) & 1.32 (0.80), $p=0.10$ \\
+E. Author's \texttt{.do} specification (12 instr.) & --- & 1.44 (0.66), $p=0.03$ \\
+F. Drop one district & 0.202 to 0.244 & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item SEs clustered by village unless stated. In row E the \texttt{.do} file omits amount$^2$ from Table~4, so its Table~4 coefficient measures a different quantity and is not shown. Row F is not available for Table~7 because the IV sample covers only two districts. With 9 clusters (row C) clustered SEs are unreliable \citep{cameron2008}, so that row is indicative only. Source: \texttt{output/tables/robustness.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_robustness.pdf}
+\caption{Point estimates and 95\% intervals under each robustness variant \OURS. Left: effect of any voucher on learning one's result. Right: HIV-positive IV effect on the number of condoms bought.}\label{fig:robust}
+\end{figure}
+
+The demand result barely moves; dropping covariates changes almost nothing, which is what randomization predicts (covariates only add precision). The HIV-positive effect is always between 1.3 and 1.4 condoms, but whether it is ``significant at 10\%'' or ``significant at 5\%'' or neither depends on reasonable choices. This motivates the re-analysis: the HIV-positive result rests on 52 people, only 19 of whom did not learn their result.
+
+\subsection{Appraising the assumptions}\label{sec:appraise}
+\emph{Randomization, relevance and monotonicity look credible overall, but we find three issues the paper does not discuss: a deviation from the planned voucher lottery, voucher-dependent attrition, and a much weaker first stage for HIV-positive people than the published $F$-statistics suggest.}
+
+\paragraph{Balance (randomization).} Table~\ref{tab:balance} replicates Table~3: each baseline covariate is regressed on the five randomized terms. We match 89 of 91 numbers; the other two have the same magnitude as ours but the opposite sign (HIV status on distance, education on amount), which we checked against the published PDF and believe are typesetting errors. We add a joint $F$-test of all five randomized terms, which the paper does not report. Five covariates are clearly balanced ($p\geq 0.26$), but sex ($p=0.050$) and age ($p=0.045$) are borderline. Voucher recipients are 2.0 years older (SE 0.99). The paper prints three stars on this coefficient, but $2.034/0.993=2.05$ implies $p\approx 0.04$. With seven covariates, one or two borderline $p$-values are not unusual under true randomization, but together with the lottery deviation below they deserve to be reported.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Balance of baseline covariates on the randomized terms (paper Table~3, selected columns) \REP{} plus joint test \OURS}\label{tab:balance}
+\begin{tabular}{lrcccc}
+\toprule
+Covariate & $N$ & Any voucher & Amount & Distance & Joint $F$ ($p$), 5 terms \\
+\midrule
+Male & 2,812 & $-$0.051 (0.039) & 0.060 (0.055) & $-$0.025 (0.022) & 2.29 (0.050) \\
+Age & 2,812 & 2.034 (0.993) & $-$0.185 (1.331) & $-$0.211 (1.133) & 2.35 (0.045) \\
+HIV positive & 2,812 & 0.001 (0.020) & $-$0.018 (0.024) & $-$0.026 (0.016) & 1.32 (0.262) \\
+Years of education & 2,530 & $-$0.250 (0.284) & $-$0.022 (0.356) & $-$0.089 (0.330) & 1.32 (0.261) \\
+Owns land & 2,594 & 0.018 (0.033) & 0.005 (0.043) & $-$0.045 (0.033) & 0.86 (0.509) \\
+Had sex in 2004 & 2,343 & $-$0.027 (0.033) & $-$0.029 (0.048) & 0.012 (0.028) & 1.01 (0.416) \\
+Used condom in 2004 & 2,374 & 0.006 (0.029) & $-$0.061 (0.045) & 0.041 (0.028) & 1.06 (0.385) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Each row regresses the covariate on any voucher, amount, amount$^2$, distance and distance$^2$ with district dummies; amount$^2$ and distance$^2$ are not shown. Village-clustered SEs. Source: \texttt{output/tables/table3\_balance.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Was the lottery followed?} The replication package includes the planned voucher distribution, so we can compare it with the realized one (Table~\ref{tab:lottery}, Figure~\ref{fig:lottery}). In every district far fewer people drew \$0 than planned, and the mean voucher is about \$0.22 higher than planned, which the paper acknowledges in its footnote~5. Kolmogorov--Smirnov tests reject equality of the planned and actual distributions in every district ($p<0.001$). The paper suggests this is harmless. That is plausible if the extra draws were random, but if field staff sometimes let a respondent redraw a \$0 voucher, then who received a voucher could depend on respondent characteristics, and Assumption~1 would fail for exactly the variable everything relies on. The mild age imbalance above is consistent with this concern but does not prove it.
+
+\begin{table}[H]
+\centering\small
+\caption{Planned versus realized voucher lottery \OURS}\label{tab:lottery}
+\begin{tabular}{lrcccc}
+\toprule
+District & $N$ & Planned share \$0 & Actual share \$0 & Planned mean & Actual mean \\
+\midrule
+Mchinji & 791 & 0.21 & 0.17 & \$0.85 & \$0.99 \\
+Balaka & 1,037 & 0.21 & 0.12 & \$0.85 & \$1.10 \\
+Rumphi & 984 & 0.50 & 0.36 & \$0.66 & \$0.92 \\
+All & 2,812 & 0.31 & 0.22 & \$0.79 & \$1.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_voucher_distribution.pdf}
+\caption{Cumulative distribution of the planned and realized voucher amounts by district \OURS. The realized distributions have fewer zeros and more mass at higher amounts.}\label{fig:lottery}
+\end{figure}
+
+\paragraph{Attrition.} Condom purchases are observed only for people re-interviewed at follow-up, so the IV sample is selected after treatment. The paper concludes from Table~1C, which we replicate exactly (16 of 16 numbers), that the vouchers have no significant direct effect on re-interview. That regression, however, controls for $D$, which is itself caused by the voucher; conditioning on such a post-treatment variable can hide an effect. Without $D$, any voucher raises the re-interview rate by 12.4 points (SE 0.046) and the five randomized terms are jointly significant ($F=3.81$, $p=0.005$) \OURS. HIV-positive people are also re-interviewed less often (58\% vs 77\%). So the follow-up sample over-represents voucher recipients and people who learned their result, and it is not a fully randomized subsample. Among the IV sample, education becomes imbalanced on the randomized terms (joint $p=0.024$). We bound the consequences in Section~\ref{sec:re-sens}.
+
+\paragraph{Relevance and first-stage strength.} Overall the instruments are very strong ($F=75$ and $193$). But the effect for HIV-positive people is identified only from the 52 HIV-positive people, and the large $F$-statistic for $D\times H$ is largely mechanical: the instruments interacted with $H$ predict $D\times H$ well partly because $D\times H$ is zero whenever $H$ is zero. Section~\ref{sec:re-iv} shows that the first stage for HIV-positive people alone is weak.
+
+\paragraph{Exclusion, monotonicity and SUTVA.} Monotonicity is credible because a voucher only adds money for collecting a result. Exclusion is the most debatable, because the voucher pays cash. The design limits the obvious channel: condoms at follow-up could only be bought from the 30 cents handed out at that interview, not from the voucher money received two months earlier. Indirect channels remain (for example, a voucher could make a respondent feel more positive toward the study team, or the cash could change other spending). We quantify how large a direct effect would need to be in Section~\ref{sec:re-sens}. SUTVA could fail through information spillovers within villages; the paper randomizes at the individual level, so clustering by village handles correlated errors but does not identify spillovers. We cannot test SUTVA with these data.
+
+%======================================================================
+\section{Re-analysis with course methods}\label{sec:re}
+%======================================================================
+\emph{Treating the voucher as a stratified randomized encouragement with one binary instrument confirms the demand result and the HIV-negative null, but shows that the HIV-positive effect cannot be estimated without the paper's distance instruments.}
+
+\subsection{Why these methods apply}
+\emph{The voucher was randomized per person within districts, so the design itself justifies simple, assumption-light methods that do not need a regression model.}
+
+The re-analysis uses one instrument, $Z_i=1\{\text{voucher}>0\}$, the learning indicator $D_i$, and the two condom outcomes, separately by HIV status. This choice is deliberate. The binary instrument is the cleanest piece of randomization in the experiment: unlike the amount (whose lottery deviated from plan) and distance (which needs \texttt{simaverage} adjustment), ``any voucher'' has a clear complier definition and the IV assumptions of Section~\ref{sec:assump} have a direct meaning. The design has three features that guide the methods:
+\begin{itemize}
+\item \textbf{District is a randomization stratum.} The share receiving a voucher is 83\% in Mchinji, 88\% in Balaka and 64\% in Rumphi, and condom buying is 40\% in Balaka but 10\% in Rumphi. Ignoring districts confounds the comparison, so we use the stratified estimator \citep[Ch.~5]{ding2024}.
+\item \textbf{Individual-level assignment.} The voucher was drawn per person, so randomization-based inference at the person level is justified \citep[Ch.~3--4]{ding2024}.
+\item \textbf{Small subgroups.} Only 52 people are HIV-positive and only 10 of them drew no voucher. Large-sample standard errors cannot be trusted there, but a Fisher randomization test is valid in any sample size \citep{fisher1935}.
+\end{itemize}
+
+\subsection{The voucher as a stratified randomized experiment}\label{sec:re-exp}
+\emph{The stratified Neyman estimator, Fisher randomization tests and Lin's estimator all give a voucher effect on learning of about 0.44, and show no detectable effect of the voucher on condom purchases except for a fragile estimate among HIV-positive people.}
+
+\paragraph{Neyman's estimator, stratified by district.} Within district $k$ (with $n_k$ people, $n_{k1}$ vouchered and $n_{k0}$ not), the difference in means $\hat\tau_k=\bar Y_{k1}-\bar Y_{k0}$ is unbiased for the district's average effect, and its variance is conservatively estimated by $\hat V_k = s_{k1}^2/n_{k1}+s_{k0}^2/n_{k0}$ \citep[Thm~4.1]{neyman1923,ding2024}. In plain words, we compare vouchered and unvouchered people \emph{within} each district and then average the districts by size:
+\[\hat\tau_S=\sum_k \frac{n_k}{n}\hat\tau_k,\qquad \hat V_S=\sum_k\Big(\frac{n_k}{n}\Big)^2\hat V_k.\]
+
+\paragraph{Fisher randomization test.} Under the sharp null hypothesis that the voucher changes no one's outcome, $Y_i(1)=Y_i(0)$ for every $i$, all outcomes are fixed and only the voucher labels are random. We therefore re-draw the vouchers 10,000 times \emph{within each district} (keeping each district's number of vouchers fixed, seed 156), recompute a test statistic each time, and report the two-sided share of draws at least as extreme as the observed one:
+\[p_{\text{FRT}}=\frac{1+\#\{b:|T(\mathbf{Z}^{(b)})|\geq|T(\mathbf{Z}^{\text{obs}})|\}}{1+10{,}000}.\]
+We use three statistics: the stratified difference in means, its studentized version (divided by $\sqrt{\hat V_S}$, which Ding recommends because the resulting test is also asymptotically valid for the weak null of zero \emph{average} effect, Ch.~8), and a stratified Wilcoxon rank statistic that is robust to the few heavy condom buyers \citep[Ch.~3--5]{ding2024}.
+
+\paragraph{Lin's covariate adjustment.} Lin's estimator regresses $Y$ on $Z$, centered covariates $\tilde X$, and their interaction $Z\tilde X$, and reports the coefficient on $Z$ with the HC2 robust standard error \citep{lin2013}; it is consistent for the average effect without assuming the regression model is correct, and it cannot be less precise than the unadjusted estimator asymptotically \citep[Ch.~6]{ding2024}:
+\[Y_i = \beta_0+\tau Z_i + \tilde X_i^\top\beta_1 + Z_i\tilde X_i^\top\beta_2+e_i.\]
+
+\paragraph{Results for learning one's result ($Z\to D$).} The stratified Neyman estimate is 0.440 (SE 0.022), and no re-drawn assignment comes close (FRT $p<0.0001$ for all three statistics; this is the smallest attainable $p$ with 10,000 draws). Lin's estimator with the paper's controls gives 0.433 (HC2 SE 0.023), almost identical to the paper's 0.431 (clustered SE 0.023) \OURS. The effect differs across districts: 0.53 in Balaka, 0.45 in Rumphi and 0.32 in Mchinji, where 54\% learned their result even without a voucher. So the demand result is not an artifact of regression modeling or of clustering choices.
+
+\paragraph{Intention-to-treat effects on condom purchases.} Table~\ref{tab:itt} reports the effect of the voucher itself on $D$ and $Y$ in the IV sample, separately by HIV status. These intention-to-treat (ITT) effects need only randomization (Assumption 1).
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Intention-to-treat effects of any voucher in the IV sample, stratified by district \OURS}\label{tab:itt}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Group & Outcome & Stratified (SE) & FRT $p$: diff/stud./rank & Lin + controls (HC2) \\
+\midrule
+\multirow{3}{*}{HIV$-$ (956)} & Learned result ($D$) & 0.441 (0.042) & $<$.001 / $<$.001 / $<$.001 & --- \\
+& Any purchase & $-$0.033 (0.040) & .40 / .41 / .22 & $-$0.016 (0.039) \\
+& Number bought & $-$0.028 (0.155) & .87 / .86 / .38 & 0.055 (0.152) \\
+\midrule
+\multirow{3}{*}{HIV$+$ (52)} & Learned result ($D$) & 0.307 (0.366)$^\dagger$ & .15 / .56 / .04 & --- \\
+& Any purchase & 0.336 (0.094)$^\dagger$ & .38 / .38 / .39 & 0.244 (0.212)$^\dagger$ \\
+& Number bought & 1.407 (0.453)$^\dagger$ & .22 / .16 / .26 & 1.263 (0.504)$^\dagger$ \\
+\midrule
+All (1,008) & Any, pooled & 0.072 (0.032) & --- & --- \\
+& Any, stratified & $-$0.024 (0.040) & .55 / .55 / .27 & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item $^\dagger$ Unreliable SE: only 10 HIV-positive people drew no voucher, and in Balaka only 2, both with $Y=0$, so the within-district variance is estimated from almost nothing. FRT: 10,000 within-district re-draws, seed 156. Sources: \texttt{reanalysis\_ITT\_iv.csv}, \texttt{reanalysis\_lin.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Three findings stand out. First, stratification matters (Figure~\ref{fig:simpson}): the pooled difference in means for buying any condoms is $+0.072$ (SE 0.032), which looks significant, but within each district the difference is about zero or negative, and the stratified estimate is $-0.024$ (SE 0.040). This is Simpson's paradox: Balaka has both more vouchers and much more condom buying than Rumphi \citep[Ch.~1]{ding2024}. Second, for HIV-negative people the voucher has no effect on purchases by any method. Third, for HIV-positive people the normal approximation would call the ITT effects highly significant ($t\approx3.6$ and $3.1$), but the randomization tests, which do not rely on large samples, give $p=0.38$ and $p=0.16$ to $0.26$. The small-sample-valid test does not support an effect of the voucher on HIV-positive people's purchases.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_itt_by_district.pdf}
+\caption{Share buying condoms with and without a voucher, pooled and within each district (IV sample) \OURS. The pooled comparison suggests a positive effect; within each district there is none, because Balaka has both more vouchers and more condom buying.}\label{fig:simpson}
+\end{figure}
+
+\subsection{Noncompliance: compliers, the LATE and weak-instrument inference}\label{sec:re-iv}
+\emph{With one binary instrument the LATE for HIV-negative people is precisely estimated near zero, but for HIV-positive people the first stage is so weak that every effect size is consistent with the data.}
+
+\paragraph{Compliance types.} Under monotonicity, the share of always-takers is $\pi_a=\E[D\mid Z=0]$, the share of never-takers is $\pi_n=1-\E[D\mid Z=1]$, and the share of compliers is $\pi_c=1-\pi_a-\pi_n$ \citep[Thm~22.1]{ding2024}. Averaging within-district shares, HIV-negative people are 44\% compliers, 38\% always-takers and 18\% never-takers \OURS. The same mixture argument identifies complier means of any baseline covariate $X$, since $\E[DX\mid Z=1]-\E[DX\mid Z=0]=\pi_c\E[X\mid\text{complier}]$. HIV-negative compliers look like the rest of the sample (41\% male vs 45\%; age 36.9 vs 36.4) but have slightly less schooling (3.0 vs 3.4 years). For HIV-positive people the estimated complier ``share male'' is $-0.73$, an impossible value; this is a symptom of the weak first stage, not a property of the people.
+
+\paragraph{Wald estimator (LATE).} With one binary instrument the LATE~\eqref{eq:late} is the ratio of two stratified ITT effects, and TSLS with this single instrument equals the same ratio \citep[Thm~23.1]{ding2024}:
+\[\hat\tau_c=\frac{\hat\tau_{S}(Y)}{\hat\tau_{S}(D)},\qquad \widehat{\mathrm{se}}(\hat\tau_c)\approx\frac{1}{|\hat\tau_S(D)|}\sqrt{\widehat{\mathrm{Var}}\{\hat\tau_S(Y-\hat\tau_c D)\}}.\]
+We report delta-method intervals and percentile intervals from a district-stratified bootstrap (2,000 resamples).
+
+\paragraph{Fieller--Anderson--Rubin (FAR) sets.} When the first stage is weak the ratio has no reliable standard error. The FAR idea \citep{fieller1954,anderson1949} avoids dividing: if $b$ is the true LATE, then the adjusted outcome $Y-bD$ is unaffected by $Z$, so we test ``the ITT of $Z$ on $Y-bD$ is zero'' for each candidate $b$ and keep all $b$ that are not rejected \citep[Sec.~21.4.2]{ding2024}:
+\[\mathrm{CI}_{\mathrm{FAR}}=\Big\{b:\ |\hat\tau_S(Y-bD)|\le 1.96\sqrt{\hat V_S(Y-bD)}\Big\}.\]
+For the HIV-positive group we also invert the within-district FRT (5,000 draws per $b$), which is valid in small samples.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{LATE of learning one's result, with $Z=$ any voucher, by HIV status \OURS}\label{tab:late}
+\begin{tabular}{llcccc}
+\toprule
+Group & Outcome & First stage (SE) & LATE & 95\% CI (delta / bootstrap) & 95\% FAR set \\
+\midrule
+HIV-neg. & Any purchase & 0.441 (0.042) & $-$0.076 & [$-$0.25, 0.10] / [$-$0.25, 0.10] & [$-$0.25, 0.10] \\
+& Number bought & & $-$0.063 & [$-$0.75, 0.62] / [$-$0.74, 0.64] & [$-$0.72, 0.65] \\
+\midrule
+HIV-pos. & Any purchase & 0.307 (0.366) & 1.09 & not valid / [$-$14, 16] & unbounded \\
+& Number bought & & 4.58 & not valid / [$-$60, 62] & unbounded \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item First stage: stratified effect of $Z$ on $D$; for HIV-positive people its $t^2=0.71$. ``Unbounded'': every value on the search grid ($\pm3$ for any purchase, $\pm12$ for number) is accepted by both the Neyman and FRT versions. An effect of 1.09 on a probability is impossible, which itself signals a weak instrument. Sources: \texttt{reanalysis\_late.csv}, \texttt{reanalysis\_far.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:late} gives the main re-analysis results. For HIV-negative people, learning one's status changes the probability of buying condoms by $-0.076$, with a 95\% interval of $[-0.25, 0.10]$; the three interval methods agree, as they should with a strong instrument ($t^2=113$). This matches the paper's IV estimate of $-0.069$ (SE 0.062) closely. For HIV-positive people, the voucher's effect on learning is 0.31 with SE 0.37: the first-stage $t^2$ is 0.71, far below any strong-instrument threshold. The Wald ratio (1.09 for a probability) is meaningless, and the FAR sets accept every candidate value. Figure~\ref{fig:far} shows why: the FRT $p$-value of ``$Z$ has no effect on $Y-bD$'' stays above 0.05 for every $b$. In words, with a single binary voucher instrument the data cannot tell us anything about the effect of learning one's status for HIV-positive people.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_far_hivpos.pdf}
+\caption{HIV-positive group: FRT $p$-value of the null ``$Z$ has no effect on $Y-bD$'' for each candidate effect $b$ \OURS. Because the curve never falls below 0.05, the 95\% confidence set is the whole real line.}\label{fig:far}
+\end{figure}
+
+\paragraph{Why does the paper find an effect? TSLS with different instrument sets.} We re-estimate the paper's equation~\eqref{eq:t7}, with its controls and village clustering, using different instrument sets (Table~\ref{tab:tsls}). With the just-identified pair $(Z, Z\times H)$ the HIV-positive effect on the number of condoms is 1.54, similar in size to the paper's 1.39, but its SE is 1.17 ($p=0.20$) and the first-stage $F$ for $D\times H$ is only 3.3, not 193. Using only the 12 voucher terms gives 0.71 ($p=0.38$); using only the 8 distance terms gives a weak first stage ($F=1.3$ and 0.6). Only the combination of voucher and distance instruments, with their interactions, produces the published $p=0.07$. The two sets move different people, so they also identify LATEs for different compliers (people moved by money vs people moved by proximity), and pooling them in one TSLS averages these with weights chosen by the first-stage regression rather than by the researcher \citep[Ch.~23]{ding2024}.
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{TSLS for the HIV-positive effect on the number of condoms, by instrument set \OURS}\label{tab:tsls}
+\begin{tabular}{lcccc}
+\toprule
+Instruments & \# & HIV-pos. effect (SE) & $p$ & First-stage $F$: $D$ / $D\times H$ \\
+\midrule
+Paper: voucher and distance terms & 20 & 1.39 (0.75) & 0.07 & 75.0 / 193.3 \\
+Just-identified: $Z$, $Z\times H$ & 2 & 1.54 (1.17) & 0.20 & 88.3 / 3.3 \\
+Voucher terms only & 12 & 0.71 (0.80) & 0.38 & 28.8 / 6.8 \\
+Distance terms only & 8 & 3.97 (3.31) & 0.24 & 1.3 / 0.6 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item All rows use the paper's controls and village-clustered SEs in the IV sample ($n=1{,}008$). First-stage $F$ is the clustered joint test of the excluded instruments. The first row reproduces Table~7, column~4. Sources: \texttt{reanalysis\_tsls.csv}, \texttt{reanalysis\_instrument\_sets.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Testing and stress-testing the assumptions}\label{sec:re-sens}
+\emph{The IV inequalities hold for HIV-negative people, a direct cash effect would have to be implausibly large to overturn any conclusion, and Lee bounds show attrition cannot create a positive effect for HIV-negative people.}
+
+\paragraph{IV inequalities.} With a binary outcome, randomization, exclusion and monotonicity together imply four testable inequalities \citep[Thm~22.2]{ding2024,balke1997}; each says that a certain mixture of compliance types cannot have negative mass:
+{\small
+\begin{align*}
+\E[DY\mid Z=1]&\ge\E[DY\mid Z=0], & \E[D(1-Y)\mid Z=1]&\ge\E[D(1-Y)\mid Z=0],\\
+\E[(1-D)Y\mid Z=0]&\ge\E[(1-D)Y\mid Z=1], & \E[(1-D)(1-Y)\mid Z=0]&\ge\E[(1-D)(1-Y)\mid Z=1].
+\end{align*}}
+For HIV-negative people all four hold comfortably (each difference is at least 4.5 standard errors on the correct side) \OURS. For HIV-positive people the third inequality has the wrong sign: $\E[(1-D)Y]$ is 0.041 higher with a voucher (SE 0.028, one-sided $p=0.076$). This is weak evidence against the assumptions, which would mean that vouchered HIV-positive people who did not learn their result bought \emph{more} condoms, as a direct cash effect would predict. With 10 unvouchered people we do not over-interpret it.
+
+\paragraph{Sensitivity to the exclusion restriction.} Suppose the voucher has a direct effect $\delta$ on $Y$ among always-takers and never-takers (for example, spending the cash on condoms). Then the ITT decomposes as $\tau_S(Y)=\pi_c\tau_c+(1-\pi_c)\delta$, so
+\[\tau_c(\delta)=\frac{\tau_S(Y)-(1-\pi_c)\,\delta}{\pi_c}.\]
+Figure~\ref{fig:excl} plots $\tau_c(\delta)$. For HIV-negative people the LATE is already near zero, and only a \emph{negative} direct effect of $-0.06$ would push it to exactly zero; a positive cash effect would make it more negative. For HIV-positive people, the direct effect needed to explain away the whole ITT on any purchase is $0.48$, i.e., the voucher would have to raise the purchase probability of non-compliers by 48 points on its own, which is implausible, especially since condoms at follow-up could only be bought with the 30 cents handed out at that interview. So exclusion is not the weak point; the weak first stage is.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_exclusion_sensitivity.pdf}
+\caption{Implied LATE as a function of a direct effect $\delta$ of the voucher on condom purchases \OURS. The LATE at $\delta=0$ is the standard estimate.}\label{fig:excl}
+\end{figure}
+
+\paragraph{Attrition: the voucher changes who is observed.} Because $Y$ is observed only for those re-interviewed, we first ask whether $Z$ affects re-interview. Using the stratified estimator among the 2,021 people eligible for follow-up, a voucher raises the re-interview rate by 12.2 points (SE 2.7; FRT $p<0.001$), and by the same amount among sexually active HIV-negative people \OURS. This is a post-treatment selection problem: people who are re-interviewed only because they got a voucher are a different ``principal stratum'' from those who would be re-interviewed anyway \citep{frangakis2002}, \citep[Ch.~26]{ding2024}. Lee bounds \citep{lee2009} assume the voucher can only increase response, and trim the excess respondents in the voucher arm from the top or the bottom of the outcome distribution, within each district. For HIV-negative people the bounds on the ITT among always-responders are $[-0.154, 0.027]$ for any purchase and $[-0.58, 0.19]$ for the number bought. Both include zero and both exclude large positive effects, so attrition cannot turn the HIV-negative null into a meaningful positive effect. For HIV-positive people the estimated bounds are $[0.25,0.39]$ and $[1.04,1.62]$, but they are computed from a handful of unvouchered respondents per district and inherit the small-sample problems of Table~\ref{tab:itt}.
+
+\subsection{Comparison with the paper and why the results differ}\label{sec:compare}
+\emph{Our methods agree with the paper wherever the data are informative, and they disagree only about the HIV-positive effect, where the difference comes from the choice of instruments and from small-sample inference.}
+
+\begin{table}[H]
+\centering\small
+\begin{threeparttable}
+\caption{Paper versus re-analysis}\label{tab:compare}
+\begin{tabular}{p{3.6cm}p{3.7cm}p{4.3cm}p{2.6cm}}
+\toprule
+Question & Paper (replicated) & Our re-analysis & Agree? \\
+\midrule
+Effect of any voucher on learning & 0.431 (0.023), Table 4 & 0.440 (0.022) stratified; 0.433 (0.023) Lin; FRT $p<0.0001$ & Yes \\
+Effect of learning, HIV-neg., any purchase & $-$0.069 (0.062), Table 7 & LATE $-$0.076, CI [$-$0.25, 0.10]; Lee bounds include 0 & Yes \\
+Effect of learning, HIV-pos., number bought & 1.39 (0.75), $p=0.07$ & Not identified with one binary instrument: first-stage $t^2=0.7$, FAR set unbounded & No \\
+Effect of learning, HIV-pos., any purchase & 0.18 (0.17), $p=0.30$; probit: ``three times'' & Not identified; ITT FRT $p=0.38$ & No \\
+Instrument strength & $F=75$ and 193 & $F$ for $D\times H$ is 3.3 with $(Z,Z\times H)$ & Partly \\
+Attrition & No direct voucher effect (conditional on $D$) & Voucher raises re-interview by 12 points & No \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:compare} summarizes the comparison. The differences have three sources.
+
+\begin{enumerate}
+\item \textbf{Different instruments identify different things.} The paper's 20 instruments use variation in voucher amounts and distances, and those extra sources of variation are what create a usable first stage among HIV-positive people. Our single binary instrument uses only the cleanest randomization and has almost no variation among HIV-positive people (10 unvouchered). Neither answer is ``wrong'', but the paper's HIV-positive estimate depends on distance instruments that are weak on their own and on functional-form choices (quadratics and interactions), and its estimand is a weighted average of several complier groups.
+\item \textbf{Large-sample versus finite-sample inference.} Clustered standard errors with 57 villages and a 52-person subgroup rely on asymptotics. The Fisher randomization test and its FAR inversion are valid in any sample, and they are much less optimistic for HIV-positive people (ITT FRT $p=0.16$ to $0.38$ instead of normal-theory $t>3$).
+\item \textbf{Where the analysis conditions.} The paper's attrition check conditions on $D$, a post-treatment variable; without it the voucher clearly changes who is re-interviewed. Our bounds show this does not threaten the HIV-negative conclusion.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}\label{sec:concl}
+%======================================================================
+\emph{The demand for learning one's HIV status is highly price-sensitive, learning an HIV-negative result does not change condom purchases, and the evidence that learning an HIV-positive result increases purchases is too weak to support a firm conclusion.}
+
+We replicated \citet{thornton2008} essentially exactly from the public data. The first main result, that small cash vouchers roughly double the share learning their HIV status, is confirmed by every method we tried, from the paper's regressions to design-based stratified estimators and randomization tests. The finding that learning a negative result does not change condom purchases is equally robust, including to exclusion violations and attrition. The second headline result, that HIV-positive people who learn their status buy more condoms, rests on 52 people. Its point estimate is stable (about 1.4 condoms), but its statistical support depends on combining voucher and distance instruments, and with the experiment's cleanest instrument the effect cannot be estimated at all. We also document a deviation from the planned voucher lottery and voucher-dependent attrition that the paper does not discuss. Our reading is that the experiment was well designed to measure demand, but too small to measure the behavioral response of HIV-positive people.
+
+%======================================================================
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+%======================================================================
+\section{Code and reproducibility}\label{app:code}
+%======================================================================
+\emph{All results come from one public repository and one command.}
+
+\paragraph{Repository.} \url{https://github.com/shourya-g/156_final_project}. Python 3, with pinned versions in \texttt{requirements.txt}: numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0, linearmodels 7.1, pyfixest 0.70.1 and matplotlib 3.11.2 \citep{harris2020,mckinney2010,virtanen2020,seabold2010,linearmodels,pyfixest,hunter2007}. All random procedures use seed 156.
+
+\paragraph{How to run.} Place the openICPSR package (folder \texttt{113268-V1}) in \texttt{data/raw/}, then:
+\begin{lstlisting}[language=bash]
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+./run_all.sh        # runs code/00_*.py ... code/09_*.py, then code/99_*.py (about 80 s)
+\end{lstlisting}
+Tables are written to \texttt{output/tables/} (CSV) and figures to \texttt{output/figures/} (PDF and PNG). \texttt{output/tables/replication\_check.csv} lists every published number we compared, our value, and its status.
+
+\paragraph{Scripts, in run order.}
+\begin{center}\small
+\begin{tabular}{lp{9.5cm}}
+\toprule
+Script & Purpose \\
+\midrule
+\texttt{00\_check\_setup.py} & Checks packages, raw files and sample sizes \\
+\texttt{01\_clean.py} & Builds samples and variables following the author's \texttt{.do} file \\
+\texttt{02\_summary\_stats.py} & Tables 1A--1C, 2 \\
+\texttt{03\_replicate\_table4.py} & Table 4 (OLS and probit), Figures 3--4 \\
+\texttt{04\_replicate\_iv.py} & Tables 6--7, HIV-positive effect, Figure 5 \\
+\texttt{05\_robustness.py} & Robustness variants A--F \\
+\texttt{06\_assumption\_checks.py} & Table 3 balance, joint tests, attrition, lottery deviation \\
+\texttt{07\_reanalysis\_experiment.py} & Stratified Neyman, FRT, Lin \\
+\texttt{08\_reanalysis\_iv.py} & Compliance types, LATE, TSLS, FAR, instrument sets, IV inequalities \\
+\texttt{09\_sensitivity.py} & Exclusion sensitivity, attrition effect, Lee bounds \\
+\texttt{99\_collect\_replication\_check.py} & Collects all paper-vs-ours comparisons \\
+\texttt{utils.py}, \texttt{design.py} & Shared helpers (clustered regressions; design-based estimators) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Core re-analysis code.} The design-based estimators used in Section~\ref{sec:re} are listed below in full.
+\lstinputlisting{code/design.py}
+
+\section{AI-use statement}
+\textit{[To be completed by the team. The course permits AI use. Suggested facts to state: which tool was used, for which tasks (e.g., code drafting, checking replication numbers, drafting and editing text), and that all numbers were produced by the repository code and checked by the authors.]}
+
+\end{document}
