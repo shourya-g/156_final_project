@@ -581,46 +581,92 @@ Script & Purpose \\
 \end{tabular}
 \end{center}
 
-\paragraph{Full code.} Every script is listed below in run order, followed by the two helper modules. Each script starts with a header that says what it does, why, its inputs and outputs, and the textbook sections it uses.
+\paragraph{Key code.} The full code of every script is in the repository; each script starts with a header that says what it does, why, its inputs and outputs, and the textbook sections it uses. Below are the six pieces that produce the main numbers, lightly trimmed (docstrings and printing removed).
 
-\subsection*{\texttt{00\_check\_setup.py}}
-\lstinputlisting{code/00_check_setup.py}
+\subsection*{1. Clustered OLS/2SLS matching Stata (\texttt{utils.py})}
+Every replicated regression goes through this function: village-clustered SEs with Stata's small-sample correction (\texttt{debiased=True}).
+\begin{lstlisting}
+def regress(data, y, exog, endog=None, instruments=None, cluster="villnum", fe=None):
+    endog, instruments = endog or [], instruments or []
+    cols = [y] + exog + endog + instruments + [cluster] + ([fe] if fe else [])
+    d = data[list(dict.fromkeys(cols))].dropna()          # drop missing rows, like Stata
+    X = d[exog].assign(const=1.0)
+    res = IV2SLS(d[y], X, d[endog] if endog else None,
+                 d[instruments] if instruments else None,
+                 ).fit(cov_type="clustered", clusters=d[cluster], debiased=True)
+    res.n_clusters = d[cluster].nunique()
+    return res
+\end{lstlisting}
 
-\subsection*{\texttt{01\_clean.py}}
-\lstinputlisting{code/01_clean.py}
+\subsection*{2. Table 7 and the HIV-positive effect (\texttt{04\_replicate\_iv.py})}
+The HIV-positive effect is the sum of two coefficients, so its SE uses their covariance.
+\begin{lstlisting}
+res = regress(d, y, CONTROLS, endog=["got", "got_hiv"], instruments=Z)   # 20 instruments
 
-\subsection*{\texttt{02\_summary\_stats.py}}
-\lstinputlisting{code/02_summary_stats.py}
+def hiv_pos_effect(res):
+    est = res.params["got"] + res.params["got_hiv"]
+    V = res.cov.loc[ENDOG, ENDOG].values
+    se = float(np.sqrt(np.ones(2) @ V @ np.ones(2)))
+    p = 2 * stats.t.sf(abs(est / se), res.n_clusters - 1)
+    return est, se, p
+\end{lstlisting}
 
-\subsection*{\texttt{03\_replicate\_table4.py}}
-\lstinputlisting{code/03_replicate_table4.py}
+\subsection*{3. Stratified Neyman estimator (\texttt{design.py}; Ding Ch.~5)}
+\begin{lstlisting}
+def neyman_strat(y, z, strata):
+    tau, var, small = 0.0, 0.0, False
+    for k in np.unique(strata):
+        y1, y0 = y[(strata == k) & (z == 1)], y[(strata == k) & (z == 0)]
+        pk = np.mean(strata == k)                          # district share
+        tau += pk * (y1.mean() - y0.mean())
+        small |= min(len(y1), len(y0)) < 5                 # flag unreliable SEs
+        var += pk**2 * (y1.var(ddof=1) / len(y1) + y0.var(ddof=1) / len(y0))
+    return tau, np.sqrt(var), small
+\end{lstlisting}
 
-\subsection*{\texttt{04\_replicate\_iv.py}}
-\lstinputlisting{code/04_replicate_iv.py}
+\subsection*{4. Fisher randomization test within district (\texttt{design.py}; Ding Ch.~3)}
+The voucher is re-drawn by shuffling it inside each district, keeping the number of vouchers per district fixed.
+\begin{lstlisting}
+def permute_within(z, strata, n_draws, seed):
+    rng = np.random.default_rng(seed)
+    Z = np.tile(z, (n_draws, 1))
+    for k in np.unique(strata):
+        idx = np.where(strata == k)[0]
+        Z[:, idx] = z[idx][np.argsort(rng.random((n_draws, len(idx))), axis=1)]
+    return Z
 
-\subsection*{\texttt{05\_robustness.py}}
-\lstinputlisting{code/05_robustness.py}
+def frt_pvalue(t_obs, t_draws):
+    return (1 + np.sum(np.abs(t_draws) >= abs(t_obs) - 1e-12)) / (1 + len(t_draws))
+\end{lstlisting}
 
-\subsection*{\texttt{06\_assumption\_checks.py}}
-\lstinputlisting{code/06_assumption_checks.py}
+\subsection*{5. LATE and the Fieller--Anderson--Rubin set (\texttt{08\_reanalysis\_iv.py}; Ding Thm~21.1, \S21.4.2)}
+\begin{lstlisting}
+late = itt(g, y)[0] / itt(g, "got")[0]                  # Wald: ITT on Y / ITT on D
 
-\subsection*{\texttt{07\_reanalysis\_experiment.py}}
-\lstinputlisting{code/07_reanalysis_experiment.py}
+# FAR: keep every b for which "Z has no effect on Y - b*D" is not rejected at 5%
+keep = []
+for b in GRID[y]:
+    t, se, _ = neyman_strat(g[y] - b * g.got, g["any"], g.district)
+    keep.append(abs(t) <= 1.96 * se)
+far_set = GRID[y][np.array(keep)]                         # unbounded if it hits the grid edges
+\end{lstlisting}
 
-\subsection*{\texttt{08\_reanalysis\_iv.py}}
-\lstinputlisting{code/08_reanalysis_iv.py}
-
-\subsection*{\texttt{09\_sensitivity.py}}
-\lstinputlisting{code/09_sensitivity.py}
-
-\subsection*{\texttt{99\_collect\_replication\_check.py}}
-\lstinputlisting{code/99_collect_replication_check.py}
-
-\subsection*{\texttt{utils.py}}
-\lstinputlisting{code/utils.py}
-
-\subsection*{\texttt{design.py}}
-\lstinputlisting{code/design.py}
+\subsection*{6. Lee bounds for attrition (\texttt{09\_sensitivity.py}; Ding Ch.~26)}
+Shown for the usual case, where the voucher arm is re-interviewed more often; the full code also handles the reverse.
+\begin{lstlisting}
+def lee_bounds(g, y):
+    lo = hi = 0.0
+    for _, h in g.groupby("district"):
+        w = len(h) / len(g)
+        q1 = h.loc[h["any"] == 1, "followupsurvey"].mean()   # response rate, voucher
+        q0 = h.loc[h["any"] == 0, "followupsurvey"].mean()   # response rate, no voucher
+        y1 = np.sort(h.loc[(h["any"] == 1) & (h.followupsurvey == 1), y])
+        y0 = h.loc[(h["any"] == 0) & (h.followupsurvey == 1), y]
+        k = int(np.floor((q1 - q0) / q1 * len(y1)))         # extra responders to trim
+        lo += w * (y1[: len(y1) - k].mean() - y0.mean())     # trim the top
+        hi += w * (y1[k:].mean() - y0.mean())                # trim the bottom
+    return lo, hi
+\end{lstlisting}
 
 \section{AI-use statement}
 \textit{[To be completed by the team. The course permits AI use. Suggested facts to state: which tool was used, for which tasks (e.g., code drafting, checking replication numbers, drafting and editing text), and that all numbers were produced by the repository code and checked by the authors.]}
