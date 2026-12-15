@@ -38,3 +38,5 @@ data/raw/**/*.xls
 
 # Generated analysis data (rebuilt by code/01_clean.py)
 data/clean/*.csv
+slides/script_*.md
+slides/video_script*.pdf
